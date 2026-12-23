@@ -3,10 +3,10 @@ import source from '../dialogue.txt?raw';
 import { parseDialogue } from '../dialogue.js';
 import { COLORS, DialogueBox, button, onAction, text } from '../ui.js';
 
-const DIALOGUE_Y = 62; // clear of the menu button above and the characters below
-
 /** What every level shares: the menu button, hearts, messages, dialogue, and winning or losing. */
 export class LevelScene extends Phaser.Scene {
+  dialogueY = 62; // clear of the menu button above and the characters below
+
   /** `retry` skips the opening dialogue. */
   init(data) { this.retry = Boolean(data.retry); }
 
@@ -23,8 +23,8 @@ export class LevelScene extends Phaser.Scene {
     const menu = button(this, 4, 4, 'Menu', toMenu);
     this.input.keyboard.on('keydown-ESC', toMenu);
     const heartsX = menu.x + menu.width + 5;
-    this.hearts = [0, 1, 2].map((i) => this.add.image(heartsX + i * 11, 7, 'heart').setOrigin(0).setDepth(18));
-    this.panel = this.add.graphics().setDepth(19);
+    this.hearts = [0, 1, 2].map((i) => this.add.image(heartsX + i * 11, 7, 'heart').setOrigin(0).setDepth(18).setScrollFactor(0));
+    this.panel = this.add.graphics().setDepth(19).setScrollFactor(0);
     this.message = text(this, 160, 40, '').setCenterAlign();
   }
 
@@ -35,7 +35,7 @@ export class LevelScene extends Phaser.Scene {
   talk(key, done) {
     this.state = 'talking';
     this.say('');
-    this.box = new DialogueBox(this, this.dialogue[key], done, DIALOGUE_Y);
+    this.box = new DialogueBox(this, this.dialogue[key], done, this.dialogueY);
   }
 
   /** Shows a short message on a dark strip, or clears it. */

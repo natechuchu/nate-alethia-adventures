@@ -5,6 +5,7 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "concepts"))
 from make_concepts import Scene, front, mix, paint, side  # noqa: E402
+import night_campus  # noqa: E402
 
 OUT = os.path.join(ROOT, "public", "assets")
 os.makedirs(OUT, exist_ok=True)
@@ -263,6 +264,7 @@ def messages():
 
 if __name__ == "__main__":
     save(campus(), "campus"); messages()
+    night_campus.draw(save)
     for i, stride in enumerate((4, 1, -4, 1)): save(side("A", "al", stride=stride), f"al_walk{i}")
     save(side("A", "al", stride=3, arm="up"), "al_jump")
     for who in ("al", "na"):

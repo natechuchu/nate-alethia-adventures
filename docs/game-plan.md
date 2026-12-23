@@ -89,20 +89,24 @@ All numbers below are starting points to adjust once we can play them.
 ## Level 3: Library to the dorms
 
 **Story:** they sneak back to the dorms after dark.
-**Setting:** campus at night, seen from above. The library is at the start and the dorms are at the end.
-**You play:** Alethia, moving in four directions. Nate follows behind.
+**Setting:** campus at night. They start at the front doors of the Jerry Falwell Library and head left to Alethia's dorm. The main sidewalk is gray stone, with red brick sidewalks branching off it.
+**You play:** Alethia, moving in four directions with the arrow keys (or WASD). Nate follows behind.
+**Status:** playable, with placeholder dialogue.
 
 - **Goal:** reach the dorm entrance.
-- **Hiding:** stand in a bush to be invisible, even in a flashlight beam. Benches, walls and trees block the light.
-- **Cops:** walk fixed routes, so you can watch and learn them.
+- **Clock:** each section has its own time limit, so you cannot wait in one place for long. Reaching a checkpoint starts a fresh clock. Running out of time costs a heart.
+- **Hiding:** stand in a bush to be invisible, even in a flashlight beam. Walls, trees and benches block the light.
+- **Cops:** walk fixed routes, so you can watch and learn them. Bumping into one counts as being caught, even from behind.
 - **Getting spotted:** if the light touches Alethia, she is caught at once. It costs a heart and sends her to the last checkpoint.
 - **Nate:** the light ignores him, and he hides when she does.
 
-| Section | What is new |
-|---|---|
-| Library lawn | One cop on a simple route, with plenty of bushes |
-| Main quad (checkpoint) | Two cops whose routes cross |
-| Dorm path (checkpoint) | Three cops, fewer bushes, and one who turns around without warning |
+| Section | Time | What is new |
+|---|---|---|
+| Library lawn | 40 seconds | Two cops: one on the main sidewalk, one crossing it |
+| Main quad (checkpoint) | 50 seconds | Three cops, closer together |
+| Dorm path (checkpoint) | 50 seconds | Four cops, including one who turns around early |
+
+The layout is in `src/level3_map.json`. After changing it, run `npm run assets` to redraw the campus.
 
 ## Level 4: The drive home
 

@@ -18,3 +18,11 @@ Alethia: (Placeholder: Alethia decides to ignore it.)
 [level2_outro]
 Nate: (Placeholder: Nate runs out of messages.)
 Alethia: (Placeholder: Alethia finally replies.)
+
+[level3_intro]
+Alethia: (Placeholder: Alethia notices how late it is.)
+Nate: (Placeholder: Nate offers to walk her back to her dorm.)
+
+[level3_outro]
+Alethia: (Placeholder: Alethia says goodnight.)
+Nate: (Placeholder: Nate says goodnight.)

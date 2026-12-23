@@ -1,10 +1,10 @@
-// Text, dialogue boxes and the one-button input that every scene shares.
+// Text, dialogue boxes and the one-button input that every scene shares. They stay put when the camera moves.
 export const COLORS = { ink: 0x2d1a26, cream: 0xfff1dc, gold: 0xffcf3f, white: 0xffffff };
 
 const FONT_SIZE = 6; // the font's own size, so letters land exactly on the pixel grid
 
 export function text(scene, x, y, words, { size = 1, color = COLORS.white, center = false, depth = 20 } = {}) {
-  const t = scene.add.bitmapText(x, y, 'font', words, FONT_SIZE * size).setTint(color).setDepth(depth);
+  const t = scene.add.bitmapText(x, y, 'font', words, FONT_SIZE * size).setTint(color).setDepth(depth).setScrollFactor(0);
   if (center) t.setX(Math.round(x - t.width / 2));
   return t;
 }
@@ -31,7 +31,7 @@ export function onAction(scene, press, release = () => {}) {
 /** A small button. Clicking it doesn't also count as a click on the game behind it. */
 export function button(scene, x, y, label, onClick) {
   const words = text(scene, x + 5, y + 2, label, { depth: 41 });
-  const back = scene.add.rectangle(x, y, words.width + 10, 15, COLORS.ink).setOrigin(0).setDepth(40);
+  const back = scene.add.rectangle(x, y, words.width + 10, 15, COLORS.ink).setOrigin(0).setDepth(40).setScrollFactor(0);
   back.setInteractive({ useHandCursor: true });
   back.on('pointerover', () => words.setTint(COLORS.gold));
   back.on('pointerout', () => words.setTint(COLORS.white));
@@ -56,7 +56,7 @@ function wrap(words, width) {
 export class DialogueBox {
   constructor(scene, lines, done, y) {
     Object.assign(this, { scene, lines, done, index: -1, shown: 0 });
-    this.box = scene.add.graphics().setDepth(30);
+    this.box = scene.add.graphics().setDepth(30).setScrollFactor(0);
     this.box.fillStyle(COLORS.ink).fillRect(10, y, 300, 58);
     this.box.fillStyle(COLORS.cream).fillRect(12, y + 2, 296, 54);
     this.name = text(scene, 20, y + 6, '', { color: 0x9c3b3b, depth: 31 });

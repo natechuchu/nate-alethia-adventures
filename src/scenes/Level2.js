@@ -11,7 +11,7 @@ const POP_COLORS = { text: 0xfff4df, typing: 0x8fbf8a, heart: 0xff5c7a, slide: 0
 export class Level2 extends LevelScene {
   constructor() {
     super('Level2');
-    this.nextScene = 'Title';
+    this.nextScene = 'Level3';
   }
 
   create() {
