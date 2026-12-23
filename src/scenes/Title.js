@@ -7,6 +7,7 @@ const LEVELS = [
   { scene: 'Level1', name: 'Level 1: Basketball' },
   { scene: 'Level2', name: 'Level 2: Text messages' },
   { scene: 'Level3', name: 'Level 3: Library to dorm' },
+  { scene: 'Level4', name: 'Level 4: The drive home' },
 ];
 const ROW_HEIGHT = 15;
 const LIST_MIDDLE = 112;

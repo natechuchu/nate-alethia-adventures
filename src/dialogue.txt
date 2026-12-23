@@ -26,3 +26,11 @@ Nate: (Placeholder: Nate offers to walk her back to her dorm.)
 [level3_outro]
 Alethia: (Placeholder: Alethia says goodnight.)
 Nate: (Placeholder: Nate says goodnight.)
+
+[level4_intro]
+Nate: (Placeholder: Nate offers Alethia a ride home.)
+Alethia: (Placeholder: Alethia asks him to drive safely.)
+
+[level4_outro]
+Alethia: (Placeholder: Alethia thanks Nate for the ride.)
+Nate: (Placeholder: Nate says goodnight.)

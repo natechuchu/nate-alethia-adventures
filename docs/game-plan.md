@@ -111,20 +111,22 @@ The layout is in `src/level3_map.json`. After changing it, run `npm run assets` 
 ## Level 4: The drive home
 
 **Story:** Nate drives Alethia safely back to her dorm.
-**Setting:** a tree-lined country road at dusk, seen from behind the car.
+**Setting:** a tree-lined country road at dusk, seen from behind a white sedan. The road winds through hills, then becomes a town street with stores, restaurants and apartments. It ends at Alethia's dorm, the same building as in Level 3.
 **You play:** Nate. Alethia sits beside him.
+**Status:** playable, with placeholder dialogue. A full drive takes about 2 minutes 15 seconds.
 
 - **Goal:** get home safely. A bar shows the distance left.
-- **How it plays:** similar to Subway Surfers. The car drives itself, and the left and right arrows switch between three lanes.
-- **Obstacles:** spike strips, traffic cones and road barriers.
-- **Losing a heart:** hitting an obstacle.
-- **Fairness rule:** at least one lane is always clear.
+- **How it plays:** similar to Subway Surfers. The car drives itself, and the left and right arrows (or A and D) switch between three lanes.
+- **Obstacles:** spike strips, traffic cones and road barriers, placed differently every time.
+- **Losing a heart:** hitting an obstacle. Losing all three restarts the drive.
+- **Fairness rule:** at least one lane is always clear, and it is never more than one lane change from the last clear one.
 
 | Stretch | What changes |
 |---|---|
 | Country road | One obstacle at a time |
-| Winding hills | Two lanes blocked at once, and a faster car |
-| Edge of campus | Quick lane changes in a row, then the dorm comes into view |
+| Winding hills | Often two lanes blocked at once, and a faster car |
+| Town | Quick lane changes in a row, with short rests |
+| Campus | No obstacles. The dorm comes into view and the car pulls over at the entrance |
 
 There are no cops, chases or hiding in this level.
 

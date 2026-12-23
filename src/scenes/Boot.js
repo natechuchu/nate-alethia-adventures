@@ -5,6 +5,7 @@ const IMAGES = ['gym', 'railing', 'hoop_back', 'hoop_front', 'ball', 'heart', 'h
   'campus', 'al_walk0', 'al_walk1', 'al_walk2', 'al_walk3', 'al_jump',
   'msg_text', 'msg_typing0', 'msg_typing1', 'msg_typing2', 'msg_heart', 'msg_slide',
   'night_campus', 'bush', 'tree', 'bench', 'wall36', 'wall38', 'lamp', 'flag', 'flag_on', 'al_back', 'na_back', 'cop_idle', 'cop_front', 'cop_back',
+  'dusk_sky', 'dusk_hills', 'headlights', 'car', 'car_left', 'car_right',
   ...['al', 'na', 'cop'].flatMap((who) => ['up0', 'up1', 'down0', 'down1'].map((pose) => `${who}_${pose}`)),
   ...['na', 'cop'].flatMap((who) => [0, 1, 2, 3].map((i) => `${who}_walk${i}`))];
 
@@ -13,6 +14,7 @@ export class Boot extends Phaser.Scene {
 
   preload() {
     for (const name of IMAGES) this.load.image(name, `assets/${name}.png`);
+    this.load.atlas('road', 'assets/road.png', 'assets/road.json');
     this.load.spritesheet('runner', 'assets/runner.png', { frameWidth: 9, frameHeight: 12 });
   }
 

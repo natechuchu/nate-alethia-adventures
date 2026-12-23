@@ -15,7 +15,8 @@ const depthAt = (y) => 2 + y / 20;
 export class Level3 extends LevelScene {
   constructor() {
     super('Level3');
-    this.nextScene = 'Title';
+    this.nextScene = 'Level4';
+    this.tipY = MESSAGE_Y;
     this.dialogueY = 118; // the characters start in the middle of the screen
   }
 
@@ -53,13 +54,6 @@ export class Level3 extends LevelScene {
   play() {
     this.state = 'playing';
     this.tip('Arrow keys to move. Head left!\nHide in bushes from the lights', 4500);
-  }
-
-  /** A message that clears itself. */
-  tip(words, ms) {
-    this.say(words, MESSAGE_Y);
-    this.tipTimer?.remove();
-    this.tipTimer = this.time.delayedCall(ms, () => this.say(''));
   }
 
   update(_time, ms) {

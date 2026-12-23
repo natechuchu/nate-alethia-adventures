@@ -211,14 +211,19 @@ def ground():
     s.rect(0, top - 2, w, bottom - top + 4, "#6a7076"); stone_walk(s, 0, top, w, bottom - top)
     library(s); dorm(s)
     im = night(s.im); d2 = ImageDraw.Draw(im)
+    shine(d2)
+    for x, y in MAP["lamps"]: glow(im, x, y + 6, 46, 30, "#ffc56e", .42)
+    glow(im, lx + 153, 92, 62, 20, LIT, .4); glow(im, MAP["door"][0], 92, 40, 20, LIT, .5)
+    return im
+
+
+def shine(d2):
+    """Draws every window at full brightness."""
     for x, y, ww, h, lit in lights:
         x, y = int(x), int(y)
         d2.rectangle((x, y, x + ww - 1, y + h - 1), fill=LIT if lit else UNLIT)
         if ww >= 6: d2.line((x + ww // 2, y, x + ww // 2, y + h - 1), fill="#8a7a58" if lit else "#33474d")
         if h >= 9: d2.line((x, y + h // 2, x + ww - 1, y + h // 2), fill="#8a7a58" if lit else "#33474d")
-    for x, y in MAP["lamps"]: glow(im, x, y + 6, 46, 30, "#ffc56e", .42)
-    glow(im, lx + 153, 92, 62, 20, LIT, .4); glow(im, MAP["door"][0], 92, 40, 20, LIT, .5)
-    return im
 
 
 def things():

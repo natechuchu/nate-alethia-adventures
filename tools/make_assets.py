@@ -5,7 +5,7 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "concepts"))
 from make_concepts import Scene, front, mix, paint, side  # noqa: E402
-import night_campus  # noqa: E402
+import dusk_road, night_campus  # noqa: E402
 
 OUT = os.path.join(ROOT, "public", "assets")
 os.makedirs(OUT, exist_ok=True)
@@ -264,7 +264,7 @@ def messages():
 
 if __name__ == "__main__":
     save(campus(), "campus"); messages()
-    night_campus.draw(save)
+    night_campus.draw(save); dusk_road.draw(save, OUT)
     for i, stride in enumerate((4, 1, -4, 1)): save(side("A", "al", stride=stride), f"al_walk{i}")
     save(side("A", "al", stride=3, arm="up"), "al_jump")
     for who in ("al", "na"):
@@ -274,4 +274,4 @@ if __name__ == "__main__":
     save(gym(), "gym")
     save(railing(), "railing"); bk, fr = hoop(); save(bk, "hoop_back"); save(fr, "hoop_front")
     save(ball(), "ball"); save(heart(True), "heart"); save(heart(False), "heart_empty"); save(runner(), "runner"); save(font(), "font_sheet")
-    print("drew", len(os.listdir(OUT)), "images")
+    print("drew", len([f for f in os.listdir(OUT) if f.endswith(".png")]), "images")
