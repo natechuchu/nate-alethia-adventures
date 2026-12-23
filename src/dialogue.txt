@@ -10,3 +10,11 @@ Nate: (Placeholder: Nate asks her to shoot hoops.)
 [level1_outro]
 Nate: (Placeholder: Nate is impressed.)
 Alethia: (Placeholder: Alethia replies.)
+
+[level2_intro]
+Nate: (Placeholder: Nate sends his first text from the Freedom Tower.)
+Alethia: (Placeholder: Alethia decides to ignore it.)
+
+[level2_outro]
+Nate: (Placeholder: Nate runs out of messages.)
+Alethia: (Placeholder: Alethia finally replies.)

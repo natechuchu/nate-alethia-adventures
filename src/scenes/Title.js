@@ -1,17 +1,49 @@
 import Phaser from 'phaser';
-import { COLORS, onAction, text } from '../ui.js';
+import { isUnlocked } from '../progress.js';
+import { COLORS, onActionKey, text } from '../ui.js';
+
+// Add each new level here and it appears on the title screen.
+const LEVELS = [
+  { scene: 'Level1', name: 'Level 1: Basketball' },
+  { scene: 'Level2', name: 'Level 2: Text messages' },
+];
+const ROW_HEIGHT = 15;
+const LIST_MIDDLE = 112;
 
 export class Title extends Phaser.Scene {
   constructor() { super('Title'); }
 
   create() {
     this.cameras.main.setBackgroundColor('#4b3b72');
-    text(this, 160, 26, 'The Adventures of', { color: COLORS.cream, center: true });
-    text(this, 160, 40, 'Nate and Alethia', { size: 2, color: COLORS.gold, center: true });
-    this.add.image(142, 136, 'al_front').setOrigin(0.5, 1);
-    this.add.image(178, 136, 'na_front').setOrigin(0.5, 1);
-    const prompt = text(this, 160, 152, 'Press Space to start', { color: COLORS.white, center: true });
-    this.time.addEvent({ delay: 600, loop: true, callback: () => prompt.setVisible(!prompt.visible) });
-    onAction(this, () => this.scene.start('Level1', { retry: false }));
+    text(this, 160, 22, 'The Adventures of', { color: COLORS.cream, center: true });
+    text(this, 160, 36, 'Nate and Alethia', { size: 2, color: COLORS.gold, center: true });
+    this.add.image(48, 134, 'al_front').setOrigin(0.5, 1);
+    this.add.image(272, 134, 'na_front').setOrigin(0.5, 1);
+    text(this, 160, 160, 'Arrow keys and Space, or click', { color: COLORS.cream, center: true });
+
+    const open = LEVELS.filter((_, i) => isUnlocked(i + 1));
+    const top = Math.round(LIST_MIDDLE - (open.length * ROW_HEIGHT) / 2);
+    const start = (i) => this.scene.start(open[i].scene, { retry: false });
+    let chosen = 0;
+
+    const rows = open.map(({ name }, i) => {
+      const y = top + i * ROW_HEIGHT;
+      const back = this.add.rectangle(80, y, 160, ROW_HEIGHT - 1, COLORS.ink).setOrigin(0);
+      back.setInteractive({ useHandCursor: true });
+      back.on('pointerover', () => choose(i));
+      back.on('pointerdown', () => start(i));
+      return { back, label: text(this, 160, y + 2, name, { center: true }) };
+    });
+    const choose = (i) => {
+      chosen = Phaser.Math.Wrap(i, 0, open.length);
+      rows.forEach(({ back, label }, n) => {
+        back.setFillStyle(n === chosen ? COLORS.gold : COLORS.ink);
+        label.setTint(n === chosen ? COLORS.ink : COLORS.white);
+      });
+    };
+    choose(0);
+    this.input.keyboard.on('keydown-UP', () => choose(chosen - 1));
+    this.input.keyboard.on('keydown-DOWN', () => choose(chosen + 1));
+    onActionKey(this, () => start(chosen));
   }
 }

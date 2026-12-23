@@ -1,10 +1,10 @@
 """Draws every game image into public/assets. Run: npm run assets"""
-import os, random, sys
+import math, os, random, sys
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "concepts"))
-from make_concepts import front, mix, paint, side  # noqa: E402
+from make_concepts import Scene, front, mix, paint, side  # noqa: E402
 
 OUT = os.path.join(ROOT, "public", "assets")
 os.makedirs(OUT, exist_ok=True)
@@ -158,7 +158,113 @@ def font():
     return im
 
 
+TOWER_ROOF = 52  # where Nate stands
+
+
+def campus():
+    """Level 2: the Freedom Tower, squeezed so that its roof and the ground fit on one screen."""
+    s = Scene("A", 5)
+    s.grad(0, 140, ["#8fbbe0", "#b4d3ea", "#d9e6ea", "#f6e8d2"])
+    for x, y, k in ((40, 44, 1.2), (262, 36, 1.4), (228, 76, .7), (92, 84, .7)): s.cloud(x, y, k, "#fffaf0", "#cfdde6")
+    s.ridge(134, 7, "#a9bdc4", 5); s.ridge(141, 5, "#8eaa9c", 9)
+    brick, dark, stone, shade, glass = "#a8472f", "#8a3726", "#ecd6ac", "#cdb185", "#a9c6d4"
+
+    # hill, dorm and stairs on the right
+    s.poly([(216, 150), (250, 128), (320, 122), (320, 152)], "#6f9a4d"); s.poly([(236, 150), (268, 132), (320, 128), (320, 152)], "#83ad58")
+    s.rect(254, 96, 66, 32, brick); s.rect(254, 96, 66, 2, "#54444a"); s.rect(254, 98, 12, 30, dark)
+    for y in range(101, 127, 4):
+        for x in range(268 + y % 8, 318, 10): s.rect(x, y, 4, 1, dark)
+    for y in (102, 112):
+        for x in range(272, 316, 12): s.rect(x, y, 5, 7, "#fff6e4"); s.rect(x + 1, y + 1, 3, 5, "#5f7488")
+    for i in range(12): s.rect(222 + i * 2.6, 147 - i * 1.7, 14, 2, "#b9b0a4" if i % 2 else "#8f877f")
+    s.line(221, 143, 252, 123, "#e8dcc4"); s.line(236, 146, 266, 126, "#e8dcc4")
+    # low brick hall on the left
+    s.rect(6, 122, 56, 28, brick); s.poly([(2, 123), (66, 123), (58, 114), (10, 114)], "#5d6068")
+    s.rect(6, 135, 56, 1, stone); s.ell(34, 134, 10, 9, stone); s.ell(34, 134, 8, 7, "#7d99a8"); s.rect(24, 135, 21, 15, stone); s.rect(26, 136, 17, 14, "#54707c")
+    for x in (30, 34, 38): s.rect(x, 128, 1, 22, stone)
+    for x in (10, 52): s.rect(x, 127, 6, 6, "#fff6e4"); s.rect(x + 1, 128, 4, 4, "#5f7488")
+    for x, k in ((76, 1.0), (92, .8), (312, 1.1)): s.tree(x, 151, k, ["#4f7a3f", "#6b9a4b", "#93bd62"], "#5a4238")
+
+    # tower shaft
+    R = s.rect
+    R(143, 70, 34, 52, glass)
+    R(146, 70, 9, 52, brick); R(165, 70, 9, 52, brick)
+    for x in (146, 165):
+        for y in range(71, 122, 2): R(x + (y // 2) % 2 * 2, y, 3, 1, "#b85a40"); R(x + 5 + (y // 2) % 2, y, 2, 1, dark)
+    for y in range(70, 122, 7):
+        R(155, y, 10, 2, "#fbf8f0"); R(143, y, 3, 1, "#fbf8f0"); R(174, y, 3, 1, "#fbf8f0"); R(146, y + 6, 9, 1, dark); R(165, y + 6, 9, 1, dark)
+        R(155, y + 2, 10, 5, "#8fb0c0"); R(156, y + 2, 2, 4, "#c4dde6"); R(158, y + 2, 1, 5, "#e8f0f0"); R(161, y + 2, 1, 5, "#e8f0f0")
+    R(172, 70, 2, 52, "#93402c")
+    R(142, 68, 36, 3, stone); R(142, 70, 36, 1, shade)
+    # brick shoulders and the white bell room under the roof
+    R(144, 61, 32, 7, brick); R(144, 61, 2, 2, dark); R(174, 61, 2, 2, dark); R(156, 63, 8, 3, stone)
+    R(146, 54, 28, 8, "#eef3f4")
+    for x in (148, 151, 167, 170): R(x, 55, 2, 6, "#b5cfd9")
+    R(155, 55, 10, 7, "#48525c"); R(157, 56, 2, 3, "#c9a24a"); R(161, 56, 2, 3, "#c9a24a"); R(155, 60, 10, 1, "#eef3f4")
+    R(143, TOWER_ROOF, 34, 2, "#fbfaf6"); R(144, 54, 32, 1, "#aeb9bf")
+    # stone base
+    R(141, 122, 38, 14, stone)
+    for y in (125, 128, 131): R(141, y, 38, 1, shade)
+    R(153, 124, 14, 9, "#6f8d9a"); R(157, 124, 1, 9, "#e8f0f0"); R(162, 124, 1, 9, "#e8f0f0"); R(153, 128, 14, 1, "#e8f0f0")
+    # round entrance hall
+    s.ell(160, 136, 57, 5, "#f4e2bd"); R(103, 136, 115, 15, stone)
+    for i in range(-5, 6):
+        a = i / 5.6; x = 160 + 57 * math.sin(a * 1.45); w = max(2, 8 * math.cos(a * 1.35))
+        R(x - w / 2, 140, w, 11, "#39454c"); R(x - w / 2, 146, w, 5, "#5b8a83")
+    s.ell(160, 145, 62, 2, "#3b3236"); R(156, 147, 9, 4, "#22292e"); R(160, 147, 1, 4, "#8fb0c0")
+    for y in (138,): R(103, y, 115, 1, shade)
+    R(92, 149, 60, 3, "#c5c8cb"); R(169, 149, 60, 3, "#c5c8cb"); R(92, 151, 60, 1, "#979da3"); R(169, 151, 60, 1, "#979da3")
+    # lawn, brick walk and flagstone path
+    s.grad(152, 180, ["#8fb457", "#7aa24c", "#638a42"])
+    for x in range(-60, 380, 26): s.poly([(160 + (x - 160) * .6, 152), (160 + (x - 148) * .6, 152), (x + 16, 180), (x - 10, 180)], "#86ad53") if x % 52 == 44 else None
+    R(0, 158, 320, 2, "#b56a50")
+    s.poly([(150, 152), (171, 152), (208, 180), (112, 180)], "#c9c3b4")
+    for y in (154, 157, 161, 166, 172): s.line(150 - (y - 152) * 1.35, y, 171 + (y - 152) * 1.3, y, "#aaa496")
+    for i in range(26):
+        y = s.r.choice([155, 158, 162, 167, 173]); half = 10 + (y - 152) * 1.3
+        R(160 + s.r.uniform(-half, half - 8), y, 7, 2, s.r.choice(["#d9d3c4", "#bdb7aa", "#c9b79c"]))
+    for _ in range(90):
+        x, y = s.r.randrange(320), s.r.randrange(153, 180)
+        if abs(x - 160) > 14 + (y - 152) * 1.4: R(x, y, 2, 1, s.r.choice(["#a5c96a", "#5b7f3d"]))
+    for x in (122, 198):
+        R(x, 132, 2, 24, "#24242c"); R(x - 1, 155, 4, 2, "#24242c"); R(x - 1, 127, 4, 5, "#fff0bd"); R(x - 2, 126, 6, 1, "#24242c"); R(x - 1, 132, 4, 1, "#24242c")
+    return s.im
+
+
+def messages():
+    """The icons from the concept art. Each has its tail at the bottom left."""
+    ink = "#4a2b48"
+
+    def bubble(w, h, col, draw):
+        im = Image.new("RGBA", (w, h + 6)); d = ImageDraw.Draw(im)
+        d.rectangle((2, 0, w - 3, h - 1), fill=ink); d.rectangle((0, 2, w - 1, h - 3), fill=ink); d.polygon([(5, h - 2), (14, h - 2), (5, h + 5)], fill=ink)
+        d.rectangle((2, 1, w - 3, h - 2), fill=col); d.rectangle((1, 2, w - 2, h - 3), fill=col); d.polygon([(6, h - 3), (11, h - 3), (6, h + 2)], fill=col)
+        d.rectangle((3, 2, w - 6, 2), fill=mix(col, WHITE, .5))
+        draw(d); return im
+
+    def dots(lit):
+        return lambda d: [d.rectangle((6 + i * 6, 7, 9 + i * 6, 10), fill="#ffffff" if i == lit else ink) for i in range(3)]
+
+    def heart_icon(d):
+        for y, (a, b) in enumerate(((1, 4), (0, 5), (0, 5), (0, 5), (1, 5), (2, 5), (3, 5), (4, 5), (5, 5))):
+            d.line((7 + a, 4 + y, 7 + b, 4 + y), fill="#ff5c7a"); d.line((18 - b, 4 + y, 18 - a, 4 + y), fill="#ff5c7a")
+        d.rectangle((9, 5, 10, 6), fill="#ffc0cc")
+
+    save(bubble(32, 17, "#fff4df", lambda d: (d.rectangle((6, 5, 25, 6), fill=ink), d.rectangle((6, 10, 19, 11), fill=ink))), "msg_text")
+    for i in range(3): save(bubble(28, 17, "#8fbf8a", dots(i)), f"msg_typing{i}")
+    save(bubble(26, 17, "#7fa9d6", heart_icon), "msg_heart")
+    # a low, wide message that slides along the ground, leaning into its slide
+    im = Image.new("RGBA", (28, 14)); d = ImageDraw.Draw(im)
+    d.rectangle((2, 0, 25, 13), fill=ink); d.rectangle((0, 2, 27, 11), fill=ink); d.rectangle((2, 1, 25, 12), fill="#f2a65a"); d.rectangle((1, 2, 26, 11), fill="#f2a65a")
+    d.rectangle((3, 2, 24, 2), fill="#ffd49a")
+    for x in (7, 15): d.line((x, 4, x + 4, 7), fill=ink, width=2); d.line((x + 4, 7, x, 10), fill=ink, width=2)
+    save(im, "msg_slide")
+
+
 if __name__ == "__main__":
+    save(campus(), "campus"); messages()
+    for i, stride in enumerate((4, 1, -4, 1)): save(side("A", "al", stride=stride), f"al_walk{i}")
+    save(side("A", "al", stride=3, arm="up"), "al_jump")
     for who in ("al", "na"):
         save(front("A", who), who + "_front")
         for pose, arm in (("idle", "swing"), ("hold", "hold"), ("up", "up")):

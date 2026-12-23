@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { Boot } from './scenes/Boot.js';
 import { Level1 } from './scenes/Level1.js';
+import { Level2 } from './scenes/Level2.js';
 import { Title } from './scenes/Title.js';
 
 const WIDTH = 320;
@@ -16,7 +17,7 @@ const game = new Phaser.Game({
   pixelArt: true,
   backgroundColor: '#1a1220',
   scale: { mode: Phaser.Scale.NONE, zoom: zoom() },
-  scene: [Boot, Title, Level1],
+  scene: [Boot, Title, Level1, Level2],
 });
 window.addEventListener('resize', () => game.scale.setZoom(zoom()));
 if (import.meta.env.DEV) window.game = game; // for debugging in the browser console

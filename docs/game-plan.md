@@ -30,7 +30,7 @@ Status: draft. Items marked **(proposed)** are suggestions that have not been co
 - Asian, with black eyes and black hair in a middle part
 - White T-shirt, light blue jeans, light sneakers
 - Follows Alethia in Levels 1, 3 and 5. He copies her path a moment later, cannot be hurt or spotted, and never blocks her
-- In Level 2, follows from above on a cloud, dropping text messages
+- In Level 2, stands on top of the Freedom Tower, throwing text messages
 - Played in Level 4, driving
 
 ### Others
@@ -42,7 +42,8 @@ Status: draft. Items marked **(proposed)** are suggestions that have not been co
 - **Flow:** title screen → dialogue → level → dialogue → next level → ending.
 - **Hearts:** each level starts with 3. After a hit, you flash and cannot be hurt for 1.5 seconds **(proposed)**.
 - **Losing:** with no hearts left, the level restarts from the beginning. The opening dialogue is skipped on a retry **(proposed)**.
-- **Saving:** the browser remembers the furthest level reached **(proposed)**.
+- **Saving:** the browser remembers the furthest level reached. For now every finished level is unlocked for testing (`ALL_UNLOCKED` in `src/progress.js`).
+- **Menu:** the title screen lists the levels you can play. A Menu button in the top left corner of every level (or Esc) returns to it.
 - **First few seconds:** each level opens with a safe moment that shows its controls.
 
 All numbers below are starting points to adjust once we can play them.
@@ -67,18 +68,23 @@ All numbers below are starting points to adjust once we can play them.
 ## Level 2: Ignore the text messages
 
 **Story:** Nate keeps texting. Alethia is trying to ignore him.
-**Setting:** a brick campus in autumn, seen from the side. Nate floats above on his cloud.
-**You play:** Alethia, moving left and right.
+**Setting:** the campus lawn on a sunny day, seen from the side, with the Freedom Tower in the middle. Nate stands on its roof.
+**You play:** Alethia. Arrow keys (or A and D) run, and Space (or Up) jumps.
+**Status:** playable, with placeholder dialogue.
 
-- **Goal:** survive until the timer runs out.
-- **Losing a heart:** being hit by a message.
-- **Message types (proposed):** plain messages fall straight down, "typing" bubbles pause and then drop, and hearts drift from side to side.
+- **Goal:** survive three waves of 40 seconds each, with a short break before each one.
+- **Losing a heart:** being hit by a message. Hearts do not refill between waves.
+- **Messages:**
+  - **Text** (cream) is thrown in an arc.
+  - **Heart** (blue) floats down, swaying from side to side.
+  - **Typing** (green) stops in the air, then drops fast.
+  - **Sliding** (orange) lands beside Alethia and slides along the ground, so she has to jump. Only one appears at a time.
 
-| Wave (40 seconds each) | What falls |
+| Wave | What Nate throws |
 |---|---|
-| 1 | Plain messages, slowly |
-| 2 | Typing bubbles join in |
-| 3 | Hearts join in, and everything falls faster |
+| 1 | Texts, slowly. Hearts join after 10 seconds, and typing bubbles after 22 |
+| 2 | Texts, hearts and typing bubbles, faster. Sliding messages join after 8 seconds |
+| 3 | Everything from the start, faster again |
 
 ## Level 3: Library to the dorms
 
@@ -158,7 +164,6 @@ Each step ends with something you can play.
 
 ## Still to decide
 
-1. **Level 2 length:** the plan uses 2 minutes in three waves, to match the 2 to 3 minute target. The option you picked said 60 seconds.
-2. **Boss restart:** should losing to the bear restart the fight (as planned), or the whole climb?
-3. **Phones:** the plan assumes a computer with a keyboard. Touch controls would need to be designed in from the start.
-4. **Music and sound:** what mood, and are there any songs you have the rights to use?
+1. **Boss restart:** should losing to the bear restart the fight (as planned), or the whole climb?
+2. **Phones:** the plan assumes a computer with a keyboard. Touch controls would need to be designed in from the start.
+3. **Music and sound:** what mood, and are there any songs you have the rights to use?

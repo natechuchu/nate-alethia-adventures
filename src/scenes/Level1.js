@@ -1,34 +1,31 @@
-import Phaser from 'phaser';
-import source from '../dialogue.txt?raw';
-import { parseDialogue } from '../dialogue.js';
 import * as rules from '../basketball.js';
-import { COLORS, DialogueBox, onAction, text } from '../ui.js';
+import { reachLevel } from '../progress.js';
+import { COLORS, text } from '../ui.js';
+import { LevelScene } from './LevelScene.js';
 
 const FEET_Y = 167;
 const STEP = 1 / 120;
 const METER = { x: 62, y: 172, width: 60, height: 5 };
 
-export class Level1 extends Phaser.Scene {
-  constructor() { super('Level1'); }
+export class Level1 extends LevelScene {
+  constructor() {
+    super('Level1');
+    this.nextScene = 'Level2';
+  }
 
-  /** `retry` skips the opening dialogue. */
   init(data) {
-    this.retry = Boolean(data.retry);
+    super.init(data);
     if (!this.retry) this.hasShot = false;
   }
 
   create() {
-    this.dialogue = parseDialogue(source);
     this.game_ = rules.newGame();
     this.phase = 0;
     this.hoop = rules.hoopAt(0, 0);
     this.leftover = 0;
     this.drawGym();
     this.drawHud();
-    onAction(this, () => this.press(), () => this.release());
-
-    if (this.retry) this.ready();
-    else this.talk('level1_intro', () => this.ready());
+    this.begin('level1_intro', () => this.ready());
   }
 
   drawGym() {
@@ -49,7 +46,7 @@ export class Level1 extends Phaser.Scene {
   }
 
   drawHud() {
-    this.hearts = [0, 1, 2].map((i) => this.add.image(6 + i * 11, 5, 'heart').setOrigin(0).setDepth(18));
+    this.drawShared();
     const board = this.add.graphics().setDepth(17);
     board.fillStyle(0x59657c).fillRect(140, 0, 2, 6).fillRect(178, 0, 2, 6);
     board.fillStyle(0x0c1836).fillRect(128, 5, 64, 27).fillStyle(0x1c2a4d).fillRect(130, 7, 60, 23);
@@ -57,32 +54,15 @@ export class Level1 extends Phaser.Scene {
     this.missDots = [0, 1, 2].map((i) => this.add.rectangle(152 + i * 8, 25, 4, 4, 0x3d4b70).setDepth(18));
     this.meter = this.add.graphics().setDepth(18);
     this.path = this.add.graphics().setDepth(7);
-    this.message = text(this, 160, 40, '').setCenterAlign();
-    this.panel = this.add.graphics().setDepth(19);
     this.refreshHud();
   }
 
   refreshHud() {
     const { baskets, hearts, misses } = this.game_;
-    this.hearts.forEach((h, i) => h.setTexture(i < hearts ? 'heart' : 'heart_empty'));
+    this.showHearts(hearts);
     this.score.setText(`${baskets}/${rules.GOAL}`);
     this.score.setX(Math.round(160 - this.score.width / 2));
     this.missDots.forEach((d, i) => d.setFillStyle(i < misses ? 0xe8455a : 0x3d4b70));
-  }
-
-  talk(key, done) {
-    this.state = 'talking';
-    this.say('');
-    this.box = new DialogueBox(this, this.dialogue[key], done);
-  }
-
-  /** Shows a short message on a dark strip, or clears it. */
-  say(words) {
-    this.panel.clear();
-    this.message.setText(words);
-    if (!words) return;
-    this.message.setPosition(Math.round(160 - this.message.width / 2), 40);
-    this.panel.fillStyle(COLORS.ink, 0.9).fillRect(this.message.x - 6, 37, this.message.width + 12, this.message.height + 6);
   }
 
   ready() {
@@ -97,13 +77,10 @@ export class Level1 extends Phaser.Scene {
   holdBall() { this.ball.setPosition(100, FEET_Y - 22).setAlpha(1).setDepth(6).setAngle(0); }
 
   press() {
-    if (this.state === 'talking') this.box.advance();
-    else if (this.state === 'ready') {
-      this.state = 'charging';
-      this.held = 0;
-      this.say('');
-    } else if (this.state === 'lost' && this.canContinue) this.scene.restart({ retry: true });
-    else if (this.state === 'done' && this.canContinue) this.scene.start('Title');
+    if (super.press() || this.state !== 'ready') return;
+    this.state = 'charging';
+    this.held = 0;
+    this.say('');
   }
 
   release() {
@@ -182,16 +159,11 @@ export class Level1 extends Phaser.Scene {
   }
 
   afterShot(result) {
-    if (result === 'won') this.talk('level1_outro', () => this.end('done', 'Level 1 complete!\nPress Space'));
-    else if (result === 'lost') this.end('lost', 'Out of hearts!\nPress Space to try again');
+    if (result === 'won') {
+      reachLevel(2);
+      this.talk('level1_outro', () => this.end('done', 'Level 1 complete!\nPress Space'));
+    } else if (result === 'lost') this.end('lost', 'Out of hearts!\nPress Space to try again');
     else this.ready();
-  }
-
-  end(state, words) {
-    this.state = state;
-    this.canContinue = false;
-    this.say(words);
-    this.time.delayedCall(400, () => { this.canContinue = true; });
   }
 
   /** The dotted arc the ball will follow if the player lets go now. */

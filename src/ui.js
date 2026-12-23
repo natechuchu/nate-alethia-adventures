@@ -9,8 +9,8 @@ export function text(scene, x, y, words, { size = 1, color = COLORS.white, cente
   return t;
 }
 
-/** Calls press/release for Space, Enter, a click or a tap. */
-export function onAction(scene, press, release = () => {}) {
+/** Calls press/release for Space or Enter. */
+export function onActionKey(scene, press, release = () => {}) {
   const isAction = (e) => e.code === 'Space' || e.code === 'Enter';
   scene.input.keyboard.on('keydown', (e) => {
     if (!isAction(e)) return;
@@ -18,9 +18,28 @@ export function onAction(scene, press, release = () => {}) {
     if (!e.repeat) press();
   });
   scene.input.keyboard.on('keyup', (e) => isAction(e) && release());
+}
+
+/** Calls press/release for Space, Enter, a click or a tap. */
+export function onAction(scene, press, release = () => {}) {
+  onActionKey(scene, press, release);
   scene.input.on('pointerdown', () => press());
   scene.input.on('pointerup', () => release());
   scene.input.on('pointerupoutside', () => release());
+}
+
+/** A small button. Clicking it doesn't also count as a click on the game behind it. */
+export function button(scene, x, y, label, onClick) {
+  const words = text(scene, x + 5, y + 2, label, { depth: 41 });
+  const back = scene.add.rectangle(x, y, words.width + 10, 15, COLORS.ink).setOrigin(0).setDepth(40);
+  back.setInteractive({ useHandCursor: true });
+  back.on('pointerover', () => words.setTint(COLORS.gold));
+  back.on('pointerout', () => words.setTint(COLORS.white));
+  back.on('pointerdown', (_pointer, _x, _y, event) => {
+    event.stopPropagation();
+    onClick();
+  });
+  return back;
 }
 
 function wrap(words, width) {
@@ -33,16 +52,16 @@ function wrap(words, width) {
   return lines.join('\n');
 }
 
-/** A dialogue box along the top. Call advance() for the next line; it calls done() after the last. */
+/** A dialogue box whose top edge is at y. Call advance() for the next line; it calls done() after the last. */
 export class DialogueBox {
-  constructor(scene, lines, done) {
+  constructor(scene, lines, done, y) {
     Object.assign(this, { scene, lines, done, index: -1, shown: 0 });
     this.box = scene.add.graphics().setDepth(30);
-    this.box.fillStyle(COLORS.ink).fillRect(10, 8, 300, 58);
-    this.box.fillStyle(COLORS.cream).fillRect(12, 10, 296, 54);
-    this.name = text(scene, 20, 14, '', { color: 0x9c3b3b, depth: 31 });
-    this.words = text(scene, 20, 27, '', { color: COLORS.ink, depth: 31 });
-    this.more = text(scene, 296, 51, '>', { color: 0x9c3b3b, depth: 31 });
+    this.box.fillStyle(COLORS.ink).fillRect(10, y, 300, 58);
+    this.box.fillStyle(COLORS.cream).fillRect(12, y + 2, 296, 54);
+    this.name = text(scene, 20, y + 6, '', { color: 0x9c3b3b, depth: 31 });
+    this.words = text(scene, 20, y + 19, '', { color: COLORS.ink, depth: 31 });
+    this.more = text(scene, 296, y + 43, '>', { color: 0x9c3b3b, depth: 31 });
     this.timer = scene.time.addEvent({ delay: 24, loop: true, callback: () => this.type() });
     this.advance();
   }

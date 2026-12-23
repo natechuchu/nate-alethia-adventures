@@ -1,7 +1,9 @@
 import Phaser from 'phaser';
 
 const IMAGES = ['gym', 'railing', 'hoop_back', 'hoop_front', 'ball', 'heart', 'heart_empty', 'font_sheet',
-  'al_front', 'al_idle', 'al_hold', 'al_up', 'na_front', 'na_idle', 'na_up'];
+  'al_front', 'al_idle', 'al_hold', 'al_up', 'na_front', 'na_idle', 'na_up',
+  'campus', 'al_walk0', 'al_walk1', 'al_walk2', 'al_walk3', 'al_jump',
+  'msg_text', 'msg_typing0', 'msg_typing1', 'msg_typing2', 'msg_heart', 'msg_slide'];
 
 export class Boot extends Phaser.Scene {
   constructor() { super('Boot'); }
