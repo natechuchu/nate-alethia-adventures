@@ -1,0 +1,22 @@
+import Phaser from 'phaser';
+import { Boot } from './scenes/Boot.js';
+import { Level1 } from './scenes/Level1.js';
+import { Title } from './scenes/Title.js';
+
+const WIDTH = 320;
+const HEIGHT = 180;
+// Whole-number zoom keeps every pixel the same size.
+const zoom = () => Math.max(1, Math.floor(Math.min(window.innerWidth / WIDTH, window.innerHeight / HEIGHT)));
+
+const game = new Phaser.Game({
+  type: Phaser.AUTO,
+  parent: 'game',
+  width: WIDTH,
+  height: HEIGHT,
+  pixelArt: true,
+  backgroundColor: '#1a1220',
+  scale: { mode: Phaser.Scale.NONE, zoom: zoom() },
+  scene: [Boot, Title, Level1],
+});
+window.addEventListener('resize', () => game.scale.setZoom(zoom()));
+if (import.meta.env.DEV) window.game = game; // for debugging in the browser console

@@ -1,0 +1,12 @@
+# All of the game's dialogue lives here. Write each line as "Name: words".
+# A [heading] starts a new conversation. Lines that start with # are ignored.
+# Everything below is a placeholder until Nate and Alethia's real lines go in.
+
+[level1_intro]
+Nate: (Placeholder: Nate says hello.)
+Alethia: (Placeholder: Alethia answers.)
+Nate: (Placeholder: Nate asks her to shoot hoops.)
+
+[level1_outro]
+Nate: (Placeholder: Nate is impressed.)
+Alethia: (Placeholder: Alethia replies.)

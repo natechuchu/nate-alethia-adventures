@@ -1,0 +1,164 @@
+# The Adventures of Nate and Alethia: game plan
+
+A single-player love story told through five short levels, played in a web browser. You play as Alethia in every level except Level 4, where you play as Nate.
+
+Status: draft. Items marked **(proposed)** are suggestions that have not been confirmed yet.
+
+## At a glance
+
+| | |
+|---|---|
+| Art style | A, Storybook: 2D pixel art with warm colors and soft shading |
+| Screen | 320×180 pixels, scaled up to fill the window |
+| Length | 2 to 3 minutes per level, about 15 to 20 minutes in total with dialogue |
+| Difficulty | Balanced: 3 hearts per level, and the level restarts when they run out |
+| Controls | Arrow keys to move, Space for the action **(proposed)** |
+| Built with | Phaser, a free 2D game framework |
+| Dialogue | Written by you, after the mechanics are settled |
+
+## Characters
+
+### Alethia (main character)
+- American, with brown eyes and brown hair
+- Round, coiled low bun at the nape of her neck, with the hair swept back past her ears
+- Two loose strands framing her face, one on each side
+- Round gold earrings
+- Black V-neck T-shirt, dark navy jeans, light sneakers
+- Played in Levels 1, 2, 3 and 5; passenger in Level 4
+
+### Nate
+- Asian, with black eyes and black hair in a middle part
+- White T-shirt, light blue jeans, light sneakers
+- Follows Alethia in Levels 1, 3 and 5. He copies her path a moment later, cannot be hurt or spotted, and never blocks her
+- In Level 2, follows from above on a cloud, dropping text messages
+- Played in Level 4, driving
+
+### Others
+- **Campus cops** (Level 3 only): blue uniform, cap and flashlight
+- **Giant gummy bear** (Level 5 boss): red, see-through and grumpy
+
+## Rules shared by every level
+
+- **Flow:** title screen → dialogue → level → dialogue → next level → ending.
+- **Hearts:** each level starts with 3. After a hit, you flash and cannot be hurt for 1.5 seconds **(proposed)**.
+- **Losing:** with no hearts left, the level restarts from the beginning. The opening dialogue is skipped on a retry **(proposed)**.
+- **Saving:** the browser remembers the furthest level reached **(proposed)**.
+- **First few seconds:** each level opens with a safe moment that shows its controls.
+
+All numbers below are starting points to adjust once we can play them.
+
+## Level 1: Basketball
+
+**Story:** Alethia and Nate meet for the first time and shoot hoops together.
+**Setting:** a college gym, seen from the side, with the Liberty University logo on the court and a running track looping around the second floor.
+**You play:** Alethia. Nate stands beside her and cheers.
+**Status:** playable, with placeholder dialogue.
+
+- **Goal:** make 10 baskets.
+- **How it plays:** hold Space to fill a power bar, and release to shoot. More power sends the ball farther. The hoop keeps moving, so you have to time the release as well. A dotted arc shows where the ball will go while the bar fills.
+- **Losing a heart:** 3 misses in a row cost one heart.
+
+| Baskets | Hoop |
+|---|---|
+| 1 to 3 | Moves slowly up and down (warm-up) |
+| 4 to 7 | Moves faster, and toward and away from you |
+| 8 to 10 | Changes speed and direction |
+
+## Level 2: Ignore the text messages
+
+**Story:** Nate keeps texting. Alethia is trying to ignore him.
+**Setting:** a brick campus in autumn, seen from the side. Nate floats above on his cloud.
+**You play:** Alethia, moving left and right.
+
+- **Goal:** survive until the timer runs out.
+- **Losing a heart:** being hit by a message.
+- **Message types (proposed):** plain messages fall straight down, "typing" bubbles pause and then drop, and hearts drift from side to side.
+
+| Wave (40 seconds each) | What falls |
+|---|---|
+| 1 | Plain messages, slowly |
+| 2 | Typing bubbles join in |
+| 3 | Hearts join in, and everything falls faster |
+
+## Level 3: Library to the dorms
+
+**Story:** they sneak back to the dorms after dark.
+**Setting:** campus at night, seen from above. The library is at the start and the dorms are at the end.
+**You play:** Alethia, moving in four directions. Nate follows behind.
+
+- **Goal:** reach the dorm entrance.
+- **Hiding:** stand in a bush to be invisible, even in a flashlight beam. Benches, walls and trees block the light.
+- **Cops:** walk fixed routes, so you can watch and learn them.
+- **Getting spotted:** if the light touches Alethia, she is caught at once. It costs a heart and sends her to the last checkpoint.
+- **Nate:** the light ignores him, and he hides when she does.
+
+| Section | What is new |
+|---|---|
+| Library lawn | One cop on a simple route, with plenty of bushes |
+| Main quad (checkpoint) | Two cops whose routes cross |
+| Dorm path (checkpoint) | Three cops, fewer bushes, and one who turns around without warning |
+
+## Level 4: The drive home
+
+**Story:** Nate drives Alethia safely back to her dorm.
+**Setting:** a tree-lined country road at dusk, seen from behind the car.
+**You play:** Nate. Alethia sits beside him.
+
+- **Goal:** get home safely. A bar shows the distance left.
+- **How it plays:** similar to Subway Surfers. The car drives itself, and the left and right arrows switch between three lanes.
+- **Obstacles:** spike strips, traffic cones and road barriers.
+- **Losing a heart:** hitting an obstacle.
+- **Fairness rule:** at least one lane is always clear.
+
+| Stretch | What changes |
+|---|---|
+| Country road | One obstacle at a time |
+| Winding hills | Two lanes blocked at once, and a faster car |
+| Edge of campus | Quick lane changes in a row, then the dorm comes into view |
+
+There are no cops, chases or hiding in this level.
+
+## Level 5: Sharptop
+
+**Story:** a hike up the mountain, with a surprise at the top.
+**Setting:** misty mountain ridges at sunrise, seen from the side.
+**You play:** Alethia. Nate climbs behind her.
+
+### Part 1: the climb (about 90 seconds)
+- **Goal:** reach the summit.
+- **Moves:** run, jump, grab ledges and jump between walls **(wall jump proposed)**.
+- **Obstacles:** gaps, crumbling ledges and falling rocks.
+- **Losing a heart:** falling, or being hit by a rock. After a fall, you return to the last safe ledge.
+
+### Part 2: the gummy bear (about 90 seconds)
+- **Goal:** defeat the bear by emptying its health bar.
+- **How it plays:** turns, similar to Undertale.
+  1. **Your turn:** a marker slides across a bar. Press Space near the center to hit harder.
+  2. **The bear's turn:** you control a small heart inside a box, and dodge for about 8 seconds.
+- **Hearts:** refill to 3 before the fight. If you lose, you restart at the fight, not the climb **(proposed)**.
+
+| Bear's health | Its attacks |
+|---|---|
+| Full | Small gummies rain down |
+| Two thirds | Gummies bounce around the box |
+| One third | Giant paws slam down, with a warning first |
+
+**Ending:** the bear is defeated, and they enjoy the view together.
+
+## Build order
+
+Each step ends with something you can play.
+
+1. **Foundation and Level 1:** title screen, movement, hearts, dialogue boxes with placeholder text
+2. **Level 2:** falling objects and dodging, which the boss fight uses again
+3. **Level 4:** the three-lane road
+4. **Level 3:** cops, flashlights and hiding
+5. **Level 5:** the climb, then the boss
+6. **Finish:** your dialogue, music, sound effects and difficulty tuning
+
+## Still to decide
+
+1. **Level 2 length:** the plan uses 2 minutes in three waves, to match the 2 to 3 minute target. The option you picked said 60 seconds.
+2. **Boss restart:** should losing to the bear restart the fight (as planned), or the whole climb?
+3. **Phones:** the plan assumes a computer with a keyboard. Touch controls would need to be designed in from the start.
+4. **Music and sound:** what mood, and are there any songs you have the rights to use?
