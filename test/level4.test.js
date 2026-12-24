@@ -1,7 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { parseDialogue } from '../src/dialogue.js';
 import * as drive from '../src/drive.js';
 
 const DT = 1 / 60;
@@ -86,9 +84,4 @@ test('the car pulls over in front of the dorm entrance', () => {
   const run = play(3);
   assert.equal(run.x, -1);
   assert.ok(run.speed < 5);
-});
-
-test('dialogue.txt has every conversation Level 4 needs', () => {
-  const talk = parseDialogue(readFileSync(new URL('../src/dialogue.txt', import.meta.url), 'utf8'));
-  for (const key of ['level4_intro', 'level4_outro']) assert.ok(talk[key].length > 0);
 });

@@ -29,6 +29,8 @@ export class Level3 extends LevelScene {
     this.nate = this.add.image(0, 0, 'na_idle').setOrigin(0.5, 1);
     this.alethia = this.add.image(0, 0, 'al_idle').setOrigin(0.5, 1);
     this.alarm = text(this, 0, 0, '!', { size: 2, color: COLORS.gold, depth: 15 }).setScrollFactor(1).setVisible(false);
+    this.edges = this.add.image(0, 0, 'hidden_edges').setOrigin(0).setDepth(16).setScrollFactor(0).setAlpha(0);
+    this.hiding = false;
     this.drawShared();
     this.add.rectangle(282, 4, 34, 15, COLORS.ink).setOrigin(0).setDepth(18).setScrollFactor(0);
     this.timer = text(this, 287, 6, '');
@@ -115,9 +117,18 @@ export class Level3 extends LevelScene {
     const blink = this.state === 'playing' && run.hearts < rules.HEARTS && run.phase === 'play' && run.safe > 0 && Math.floor(run.safe * 10) % 2;
     this.alethia.setAlpha(blink ? 0.45 : 1).setTint(run.hidden ? 0x9a9ac8 : 0xffffff);
     this.nate.setTint(run.hidden ? 0x9a9ac8 : 0xffffff);
+    this.showHiding(run.hidden);
     const left = Math.max(0, Math.ceil(run.timeLeft));
     this.timer.setText(`${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`);
     this.timer.setTint(left <= 10 ? (Math.floor(run.timeLeft * 4) % 2 ? 0xff5c6c : 0xffc0c6) : COLORS.white);
+  }
+
+  /** Shadow closes in around the screen while they are hidden in a bush. */
+  showHiding(hidden) {
+    if (hidden === this.hiding) return;
+    this.hiding = hidden;
+    this.tweens.killTweensOf(this.edges);
+    this.tweens.add({ targets: this.edges, alpha: hidden ? 1 : 0, duration: 180 });
   }
 
   drawPerson(sprite, name, { x, y, facing, moving }) {

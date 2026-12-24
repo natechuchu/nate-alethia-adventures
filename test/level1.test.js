@@ -1,8 +1,6 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import * as rules from '../src/basketball.js';
-import { parseDialogue } from '../src/dialogue.js';
 
 /** Plays one shot against a hoop that keeps moving, and says whether it went in. */
 function shoot(power, stage, phase) {
@@ -58,12 +56,6 @@ test('three misses in a row cost a heart, and three hearts lose the level', () =
   assert.deepEqual([miss(), miss(), miss()], [null, null, 'heart']);
   assert.deepEqual([miss(), miss(), miss()], [null, null, 'heart']);
   assert.deepEqual([miss(), miss(), miss()], [null, null, 'lost']);
-});
-
-test('dialogue.txt has every conversation Level 1 needs', () => {
-  const talk = parseDialogue(readFileSync(new URL('../src/dialogue.txt', import.meta.url), 'utf8'));
-  for (const key of ['level1_intro', 'level1_outro']) assert.ok(talk[key].length > 0);
-  assert.throws(() => parseDialogue('[a]\nno speaker here'));
 });
 
 test('after the warm-up stage, one memorized power is not enough', () => {

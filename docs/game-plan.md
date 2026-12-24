@@ -14,7 +14,7 @@ Status: draft. Items marked **(proposed)** are suggestions that have not been co
 | Difficulty | Balanced: 3 hearts per level, and the level restarts when they run out |
 | Controls | Arrow keys to move, Space for the action **(proposed)** |
 | Built with | Phaser, a free 2D game framework |
-| Dialogue | Written by you, after the mechanics are settled |
+| Dialogue | Written by you, in [dialogue.md](dialogue.md) |
 
 ## Characters
 
@@ -40,9 +40,10 @@ Status: draft. Items marked **(proposed)** are suggestions that have not been co
 
 ## Rules shared by every level
 
-- **Flow:** title screen → dialogue → level → dialogue → next level → ending.
+- **Flow:** title screen → black screens → dialogue → level → dialogue → next level → ending.
+- **Black screens:** tell the story between levels, one line at a time. Space shows the next line. There are none before Level 6, because Jerry appears right at the end of the climb.
 - **Hearts:** each level starts with 3. After a hit, you flash and cannot be hurt for 1.5 seconds **(proposed)**.
-- **Losing:** with no hearts left, the level restarts from the beginning. The opening dialogue is skipped on a retry **(proposed)**.
+- **Losing:** with no hearts left, the level restarts from the beginning. The black screens and opening dialogue are skipped on a retry **(proposed)**.
 - **Saving:** the browser remembers the furthest level reached. For now every finished level is unlocked for testing (`ALL_UNLOCKED` in `src/progress.js`).
 - **Menu:** the title screen lists the levels you can play. A Menu button in the top left corner of every level (or Esc) returns to it.
 - **First few seconds:** each level opens with a safe moment that shows its controls.
@@ -54,7 +55,7 @@ All numbers below are starting points to adjust once we can play them.
 **Story:** Alethia and Nate meet for the first time and shoot hoops together.
 **Setting:** a college gym, seen from the side, with the Liberty University logo on the court and a running track looping around the second floor.
 **You play:** Alethia. Nate stands beside her and cheers.
-**Status:** playable, with placeholder dialogue.
+**Status:** playable.
 
 - **Goal:** make 10 baskets.
 - **How it plays:** hold Space to fill a power bar, and release to shoot. More power sends the ball farther. The hoop keeps moving, so you have to time the release as well. A dotted arc shows where the ball will go while the bar fills.
@@ -71,7 +72,7 @@ All numbers below are starting points to adjust once we can play them.
 **Story:** Nate keeps texting. Alethia is trying to ignore him.
 **Setting:** the campus lawn on a sunny day, seen from the side, with the Freedom Tower in the middle. Nate stands on its roof.
 **You play:** Alethia. Arrow keys (or A and D) run, and Space (or Up) jumps.
-**Status:** playable, with placeholder dialogue.
+**Status:** playable.
 
 - **Goal:** survive three waves of 40 seconds each, with a short break before each one.
 - **Losing a heart:** being hit by a message. Hearts do not refill between waves.
@@ -92,11 +93,11 @@ All numbers below are starting points to adjust once we can play them.
 **Story:** they sneak back to the dorms after dark.
 **Setting:** campus at night. They start at the front doors of the Jerry Falwell Library and head left to Alethia's dorm. The main sidewalk is gray stone, with red brick sidewalks branching off it.
 **You play:** Alethia, moving in four directions with the arrow keys (or WASD). Nate follows behind.
-**Status:** playable, with placeholder dialogue.
+**Status:** playable.
 
 - **Goal:** reach the dorm entrance.
 - **Clock:** each section has its own time limit, so you cannot wait in one place for long. Reaching a checkpoint starts a fresh clock. Running out of time costs a heart.
-- **Hiding:** stand in a bush to be invisible, even in a flashlight beam. Walls, trees and benches block the light.
+- **Hiding:** stand in a bush to be invisible, even in a flashlight beam. The edges of the screen darken while she is hidden. Walls, trees and benches block the light.
 - **Cops:** walk fixed routes, so you can watch and learn them. Bumping into one counts as being caught, even from behind.
 - **Getting spotted:** if the light touches Alethia, she is caught at once. It costs a heart and sends her to the last checkpoint.
 - **Nate:** the light ignores him, and he hides when she does.
@@ -114,7 +115,7 @@ The layout is in `src/level3_map.json`. After changing it, run `npm run assets` 
 **Story:** Nate drives Alethia safely back to her dorm.
 **Setting:** a tree-lined country road at dusk, seen from behind a white sedan. The road winds through hills, then becomes a town street with stores, restaurants and apartments. It ends at Alethia's dorm, the same building as in Level 3.
 **You play:** Nate. Alethia sits beside him.
-**Status:** playable, with placeholder dialogue. A full drive takes about 2 minutes 15 seconds.
+**Status:** playable. A full drive takes about 2 minutes.
 
 - **Goal:** get home safely. A bar shows the distance left.
 - **How it plays:** similar to Subway Surfers. The car drives itself, and the left and right arrows (or A and D) switch between three lanes.
@@ -136,7 +137,7 @@ There are no cops, chases or hiding in this level.
 **Story:** a hike up the mountain, with a surprise at the top.
 **Setting:** Sharptop at sunrise, seen from the side.
 **You play:** Alethia. Nate climbs behind her.
-**Status:** playable, with placeholder dialogue. The climb takes about 1 to 2 minutes.
+**Status:** playable. The climb takes about 1 to 2 minutes.
 
 - **Goal:** reach the summit. A bar shows how far is left.
 - **Controls:** arrow keys to run, Space or Up to jump. Holding the button jumps higher.
@@ -156,18 +157,18 @@ There are no cops, chases or hiding in this level.
 | Falling boulders | A "!" shows where each boulder will fall, one second ahead. Cracked rocks appear |
 | Near the summit | Sliding rocks and boulders together |
 
-**At the summit:** Jerry the gummy bear interrupts. After a short dialogue, he traps Alethia in a bubblegum bubble, and Level 6 begins right away.
+**At the summit:** Jerry the gummy bear interrupts. After a short dialogue, he traps Alethia in a bubblegum bubble, the sky turns dark, and Level 6 begins right away. Choosing Level 6 on the title screen starts here, so this scene is never skipped.
 
 ## Level 6: Jerry
 
 **Story:** Nate fights a giant gummy bear to free Alethia.
 **Setting:** the bare rock summit above the clouds, with no way back down.
 **You play:** Nate, with a blaster.
-**Status:** playable, with placeholder dialogue. A fight takes about 90 seconds.
+**Status:** playable. A fight takes about 90 seconds.
 
 - **Goal:** empty Jerry's health bar.
 - **Controls:** left and right arrows to move, Up to jump, Space to fire. Holding Space keeps firing.
-- **How it plays:** in turns, similar to Undertale. Jerry taunts, throws one kind of candy for 7 seconds, then gets tired. Shots do double damage while he is tired.
+- **How it plays:** in turns, similar to Undertale. Jerry says the taunt for his next attack, throws one kind of candy for 7 seconds, then gets tired. Shots do double damage while he is tired.
 - **Blocking:** one shot breaks a gumdrop or jelly bean, and three break a gumball. Peppermints and jawbreakers never break.
 - **Hearts:** you start with 3. Losing them all restarts the fight, not the climb in Level 5.
 
@@ -177,7 +178,7 @@ There are no cops, chases or hiding in this level.
 | Two thirds | Peppermints, rolling low or flying overhead; jelly bean rain |
 | One third | Giant bouncing jawbreakers; gumdrops and peppermints together |
 
-**Ending:** Jerry is defeated, the sky clears, the bubble pops, and Nate and Alethia run to each other.
+**Ending:** Jerry is defeated, the sky clears, the bubble pops, and Alethia runs up to Nate and gives him a peck. Then she steps back, and they talk a few steps apart.
 
 ## Build order
 
@@ -189,7 +190,7 @@ Each step ends with something you can play.
 4. **Level 3:** cops, flashlights and hiding
 5. **Level 5:** the climb
 6. **Level 6:** the boss
-7. **Finish:** your dialogue, music, sound effects and difficulty tuning
+7. **Finish:** music, sound effects and difficulty tuning
 
 ## Still to decide
 

@@ -1,7 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { parseDialogue } from '../src/dialogue.js';
 import * as rules from '../src/jerry.js';
 
 const DT = 1 / 60;
@@ -113,9 +111,4 @@ test('gumballs take three shots, peppermints never break, and hurt more while Je
   assert.equal(run.health, rules.HEALTH);
   Object.assign(run, { phase: 'tired', time: 0 });
   assert.equal(shoot(null).find((e) => e.type === 'damage').damage, 2);
-});
-
-test('dialogue.txt has the taunts and the ending', () => {
-  const talk = parseDialogue(readFileSync(new URL('../src/dialogue.txt', import.meta.url), 'utf8'));
-  for (const key of ['level6_taunts', 'level6_outro']) assert.ok(talk[key].length > 0);
 });

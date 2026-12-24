@@ -53,10 +53,18 @@ export function wrap(words, width) {
   return lines.join('\n');
 }
 
+const ROWS = 3; // how many fit in a dialogue box
+
+/** Splits a line that is too long for one dialogue box into several. */
+export function pages({ name, text: words }) {
+  const rows = wrap(words, 45).split('\n');
+  return Array.from({ length: Math.ceil(rows.length / ROWS) }, (_, i) => ({ name, text: rows.slice(i * ROWS, (i + 1) * ROWS).join('\n') }));
+}
+
 /** A dialogue box whose top edge is at y. Call advance() for the next line; it calls done() after the last. */
 export class DialogueBox {
   constructor(scene, lines, done, y) {
-    Object.assign(this, { scene, lines, done, index: -1, shown: 0 });
+    Object.assign(this, { scene, lines: lines.flatMap(pages), done, index: -1, shown: 0 });
     this.box = scene.add.graphics().setDepth(30).setScrollFactor(0);
     this.box.fillStyle(COLORS.ink).fillRect(10, y, 300, 58);
     this.box.fillStyle(COLORS.cream).fillRect(12, y + 2, 296, 54);
@@ -87,7 +95,7 @@ export class DialogueBox {
     }
     const line = this.lines[this.index];
     this.name.setText(line.name);
-    this.full = wrap(line.text, 45);
+    this.full = line.text;
     this.shown = 0;
     this.words.setText('');
     this.more.setVisible(false);

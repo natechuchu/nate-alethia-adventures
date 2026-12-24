@@ -8,7 +8,7 @@ const IMAGES = ['gym', 'railing', 'hoop_back', 'hoop_front', 'ball', 'heart', 'h
   'al_front', 'al_idle', 'al_hold', 'al_up', 'na_front', 'na_idle', 'na_up',
   'campus', 'al_walk0', 'al_walk1', 'al_walk2', 'al_walk3', 'al_jump',
   'msg_text', 'msg_typing0', 'msg_typing1', 'msg_typing2', 'msg_heart', 'msg_slide',
-  'night_campus', 'bush', 'tree', 'bench', 'wall36', 'wall38', 'lamp', 'flag', 'flag_on', 'al_back', 'na_back', 'cop_idle', 'cop_front', 'cop_back',
+  'night_campus', 'bush', 'tree', 'bench', 'wall42', 'wall52', 'hidden_edges', 'lamp', 'flag', 'flag_on', 'al_back', 'na_back', 'cop_idle', 'cop_front', 'cop_back',
   'dusk_sky', 'dusk_hills', 'headlights', 'car', 'car_left', 'car_right',
   'peak_sky', 'peak_ridges', 'cloud_sea', 'sharptop', 'floor_moss', 'floor_rock', 'boulder', 'gum_bubble', 'bolt', 'na_jump', 'na_aim_jump',
   ...rocks, ...[0, 1, 2, 3].map((i) => `na_aim${i}`), ...['idle', 'talk', 'windup', 'throw', 'tired'].map((pose) => `jerry_${pose}`),

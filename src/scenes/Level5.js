@@ -17,18 +17,31 @@ export class Level5 extends LevelScene {
     this.tipY = 150; // below the boulder warnings
   }
 
+  /** `atSummit` skips the climb and starts with Jerry's arrival, which is how Level 6 begins from the title screen. */
+  init(data) {
+    super.init(data);
+    this.atSummit = Boolean(data.atSummit);
+    this.retry ||= this.atSummit;
+  }
+
   create() {
     this.run = climb.newRun();
+    if (this.atSummit) {
+      Object.assign(this.run, { phase: 'summit', view: 0 });
+      Object.assign(this.run.player, { x: -10, y: SUMMIT_Y }); // they walk in from the left
+      Object.assign(this.run.nate, { x: -46, y: SUMMIT_Y });
+    }
     this.leftover = 0;
     this.wantsJump = false;
     this.holding = false;
-    this.add.image(0, 0, 'peak_sky').setOrigin(0).setScrollFactor(0);
+    const sky = this.add.image(0, 0, 'peak_sky').setOrigin(0).setScrollFactor(0);
     this.ridges = this.add.image(0, 0, 'peak_ridges').setOrigin(0).setScrollFactor(0);
-    this.add.image(0, 0, 'sharptop').setOrigin(0).setDepth(1);
+    const mountain = this.add.image(0, 0, 'sharptop').setOrigin(0).setDepth(1);
     this.rocks = map.ledges.map((ledge) => {
       const name = ROCK_IMAGES[ledge.kind] ?? ledge.kind;
       return this.add.image(0, 0, name.startsWith('floor') ? name : `${name}_${ledge.w}`).setOrigin(0.5, 0).setDepth(2);
     });
+    this.scenery = [sky, this.ridges, mountain, ...this.rocks];
     this.jerry = this.add.image(262, SUMMIT_Y + 1, 'jerry_idle').setOrigin(0.5, 1).setDepth(3);
     this.nate = this.add.image(0, 0, 'na_idle').setOrigin(0.5, 1).setDepth(4);
     this.alethia = this.add.image(0, 0, 'al_idle').setOrigin(0.5, 1).setDepth(5);
@@ -39,7 +52,7 @@ export class Level5 extends LevelScene {
     this.keys = this.input.keyboard.addKeys('LEFT,RIGHT,UP,A,D,W');
     for (const key of ['UP', 'W']) this.keys[key].on('down', () => { this.wantsJump = true; });
     this.draw();
-    this.begin('level5_intro', () => this.play());
+    this.begin('level5_intro', () => (this.atSummit ? this.arrive() : this.play()));
   }
 
   play() {
@@ -175,10 +188,10 @@ export class Level5 extends LevelScene {
     this.draw();
     if (waiting) return;
     this.state = 'watching';
-    this.time.delayedCall(500, () => this.talk('level5_summit', () => this.capture()));
+    this.time.delayedCall(500, () => this.talk('level6_intro', () => this.capture()));
   }
 
-  /** Jerry blows a bubble around Alethia and pulls her up to his side. */
+  /** Jerry blows a bubble around Alethia and pulls her up to his side, and the sky turns dark. */
   capture() {
     this.state = 'watching';
     this.jerry.setTexture('jerry_windup');
@@ -208,5 +221,6 @@ export class Level5 extends LevelScene {
       },
     });
     this.time.delayedCall(700, () => this.cameras.main.shake(120, 0.004));
+    this.tweens.addCounter({ from: 0, to: 1, duration: 2000, onUpdate: (tween) => this.darken(this.scenery, tween.getValue()) });
   }
 }

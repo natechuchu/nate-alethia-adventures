@@ -20,7 +20,7 @@ export function stretchAt(s) {
 
 /** Cruising speed, which rises along the way. */
 export function speedAt(s) {
-  const cruise = 21 + 8 * Math.min(1, s / road.town);
+  const cruise = 24 + 9.5 * Math.min(1, s / road.town);
   const left = road.length - s;
   return left < BRAKING ? Math.max(3, cruise * Math.sqrt(Math.max(0, left) / BRAKING)) : cruise;
 }

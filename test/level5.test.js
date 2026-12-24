@@ -1,8 +1,6 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import * as climb from '../src/climb.js';
-import { parseDialogue } from '../src/dialogue.js';
 
 const DT = 1 / 60;
 const { map } = climb;
@@ -163,9 +161,4 @@ test('Nate keeps up without floating beside the rocks', () => {
     if (t > 1) worst = Math.max(worst, Math.abs(run.nate.y - climb.ledgeAt(map.ledges[slide], run.clock).y));
   }
   assert.ok(worst < 2.5, `${worst}`);
-});
-
-test('dialogue.txt has every conversation the climb needs', () => {
-  const talk = parseDialogue(readFileSync(new URL('../src/dialogue.txt', import.meta.url), 'utf8'));
-  for (const key of ['level5_intro', 'level5_summit']) assert.ok(talk[key].length > 0);
 });

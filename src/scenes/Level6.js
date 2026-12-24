@@ -1,12 +1,13 @@
 import Phaser from 'phaser';
 import * as rules from '../jerry.js';
+import { dialogue } from '../story.js';
 import { COLORS, text, wrap } from '../ui.js';
 import { LevelScene } from './LevelScene.js';
 
 const STEP = 1 / 120;
 const { ground } = rules.AREA;
-const STORM = [0x8c78b4, 0xffffff]; // how the sky is tinted during the fight, and after it
 const CANDY_COLORS = { drop: 0xf2a53a, ball: 0x8f6ad8, bean: 0xff5c7a, mint: 0xe8344a, jaw: 0x58a8e0 };
+const [NATE_ENDS, ALETHIA_ENDS] = [132, 188]; // where they stand to talk at the end
 const BAR = { x: 246, width: 64 };
 
 /** Level 6: Nate against Jerry on the bare rock of the summit. There is no way back down. */
@@ -31,7 +32,7 @@ export class Level6 extends LevelScene {
       this.add.image(0, ground - 46, 'cloud_sea').setOrigin(0),
       this.add.image(0, ground, 'floor_rock').setOrigin(0),
     ];
-    this.brighten(0);
+    this.darken(this.backdrop, 1);
     this.jerry = this.add.image(rules.JERRY.x, ground + 1, 'jerry_idle').setOrigin(0.5, 1).setDepth(3);
     this.alethia = this.add.image(288, 72, 'al_front').setOrigin(0.5, 1).setDepth(4);
     this.bubble = this.add.image(288, 51, 'gum_bubble').setDepth(5);
@@ -46,7 +47,6 @@ export class Level6 extends LevelScene {
     this.healthBar = this.add.rectangle(BAR.x, 9, BAR.width, 5, 0xe8455a).setOrigin(0).setDepth(19);
     this.keys = this.input.keyboard.addKeys('LEFT,RIGHT,UP,A,D,W');
     for (const key of ['UP', 'W']) this.keys[key].on('down', () => { this.wantsJump = true; });
-    this.taunts = this.dialogue.level6_taunts;
     this.draw(0);
     this.cameras.main.fadeIn(350);
     this.retry = true; // the story so far was told at the end of the climb
@@ -104,9 +104,10 @@ export class Level6 extends LevelScene {
     if (candy.kind === 'ball') this.sprites.get(candy.id)?.setTexture(`candy_ball${candy.look}_${candy.cracks}`);
   }
 
-  /** Jerry's next line, in a speech bubble. */
+  /** Jerry's line for the attack he is about to use, in a speech bubble. */
   taunt() {
-    const words = wrap(this.taunts[this.run.turn % this.taunts.length].text, 20);
+    const taunts = dialogue.level6_taunts;
+    const words = wrap(taunts[rules.STAGES.flat().indexOf(this.run.attack) % taunts.length], 20);
     this.speechWords.setText(words);
     const [w, h] = [this.speechWords.width + 12, this.speechWords.height + 8];
     const [x, y] = [226 - w, 62];
@@ -192,13 +193,6 @@ export class Level6 extends LevelScene {
     }
   }
 
-  /** 0 is the stormy sky of the fight, and 1 is the clear sky after it. */
-  brighten(share) {
-    const [from, to] = STORM.map((c) => Phaser.Display.Color.ValueToColor(c));
-    const { r, g, b } = Phaser.Display.Color.Interpolate.ColorWithColor(from, to, 100, share * 100);
-    for (const part of this.backdrop) part.setTint(Phaser.Display.Color.GetColor(r, g, b));
-  }
-
   // ---------------------------------------------------------------- the ending
   win() {
     this.stopFight();
@@ -224,7 +218,9 @@ export class Level6 extends LevelScene {
   }
 
   freeAlethia() {
-    this.tweens.addCounter({ from: 0, to: 1, duration: 1800, onUpdate: (tween) => this.brighten(tween.getValue()) });
+    this.shadow.setVisible(false);
+    this.walkTo(this.nate, 'na', NATE_ENDS, 85).then(() => this.nate.setFlipX(false));
+    this.tweens.addCounter({ from: 1, to: 0, duration: 1800, onUpdate: (tween) => this.darken(this.backdrop, tween.getValue()) });
     this.tweens.add({
       targets: [this.bubble, this.alethia],
       x: 236,
@@ -238,30 +234,38 @@ export class Level6 extends LevelScene {
     });
   }
 
-  /** They run to each other and meet in the middle. */
-  reunite() {
-    this.shadow.setVisible(false);
-    const run = (sprite, name, x) => {
-      const speed = 85;
-      sprite.setFlipX(x < sprite.x);
-      return new Promise((done) => {
-        this.tweens.add({
-          targets: sprite, x, duration: (Math.abs(x - sprite.x) / speed) * 1000,
-          onUpdate: () => sprite.setTexture(`${name}_walk${Math.floor(this.time.now / 110) % 4}`),
-          onComplete: () => { sprite.setTexture(`${name}_idle`); done(); },
-        });
+  /** Alethia runs up to Nate, gives him a peck, then steps back so they can talk. */
+  async reunite() {
+    await this.walkTo(this.alethia, 'al', NATE_ENDS + 20, 95);
+    await this.peck();
+    await this.walkTo(this.alethia, 'al', ALETHIA_ENDS, 40, { flip: true }); // backwards, still facing him
+    this.time.delayedCall(500, () => this.talk('level6_outro', () => this.end('done', 'Level 6 complete!\nPress Space')));
+  }
+
+  /** Walks someone along the ground. They face where they are going, unless `flip` says otherwise. */
+  walkTo(sprite, name, x, speed, { flip = x < sprite.x } = {}) {
+    sprite.setFlipX(flip);
+    return new Promise((done) => {
+      this.tweens.add({
+        targets: sprite, x, duration: (Math.abs(x - sprite.x) / speed) * 1000,
+        onUpdate: () => sprite.setTexture(`${name}_walk${Math.floor((this.time.now * speed) / 9500) % 4}`),
+        onComplete: () => { sprite.setTexture(`${name}_idle`); done(); },
       });
-    };
-    Promise.all([run(this.nate, 'na', 152), run(this.alethia, 'al', 168)]).then(() => {
-      this.nate.setFlipX(false);
-      this.alethia.setFlipX(true);
-      this.time.addEvent({ delay: 420, loop: true, callback: () => this.floatHeart() });
-      this.time.delayedCall(1300, () => this.talk('level6_outro', () => this.end('done', 'Level 6 complete!\nPress Space')));
     });
   }
 
-  floatHeart() {
-    const heart = this.add.image(160 + Phaser.Math.Between(-14, 14), ground - 44, 'heart').setDepth(8);
-    this.tweens.add({ targets: heart, y: heart.y - 34, alpha: 0, duration: 1500, onComplete: () => heart.destroy() });
+  /** She leans in for a moment, and a heart pops up. */
+  peck() {
+    return new Promise((done) => {
+      this.tweens.add({
+        targets: this.alethia, x: NATE_ENDS + 15, duration: 160, delay: 200, hold: 450, yoyo: true,
+        onComplete: () => this.time.delayedCall(250, done),
+      });
+      this.time.delayedCall(360, () => {
+        const heart = this.add.image(NATE_ENDS + 8, ground - 48, 'heart').setDepth(8).setScale(0);
+        this.tweens.add({ targets: heart, scale: 2, duration: 220, ease: 'Back.easeOut' });
+        this.tweens.add({ targets: heart, y: heart.y - 30, alpha: 0, delay: 700, duration: 1300, onComplete: () => heart.destroy() });
+      });
+    });
   }
 }

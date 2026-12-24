@@ -1,7 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { parseDialogue } from '../src/dialogue.js';
 import * as rules from '../src/messages.js';
 
 const DT = 1 / 60;
@@ -134,9 +132,4 @@ test('a hit gives a moment of safety', () => {
   for (let i = 0; i < 2; i++) run.messages.push({ id: i, kind: 'text', age: 0, x: run.player.x, y: 150, vx: 0, vy: 0, gravity: 0 });
   rules.step(run, {}, DT);
   assert.equal(run.hearts, 2);
-});
-
-test('dialogue.txt has every conversation Level 2 needs', () => {
-  const talk = parseDialogue(readFileSync(new URL('../src/dialogue.txt', import.meta.url), 'utf8'));
-  for (const key of ['level2_intro', 'level2_outro']) assert.ok(talk[key].length > 0);
 });

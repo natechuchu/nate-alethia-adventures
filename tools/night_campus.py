@@ -199,6 +199,8 @@ def ground():
     for x in range(330, w - 330, 21):
         if any(hx - 12 < x < hx + 132 for hx in (2480, 1960, 1300, 560)): continue
         s.tree(x + s.r.randrange(-5, 6), 58 + s.r.randrange(-3, 4), s.r.uniform(.95, 1.3), ["#33503a", "#416446", "#527850"], "#3a2c30")
+    for x, y, ww, _ in MAP["walls"]:  # a tree over the far end of each wall, so that no gap shows
+        if y < top: s.tree(x + ww // 2, 58, 1.15, ["#33503a", "#416446", "#527850"], "#3a2c30")
     s.rect(0, 58, w, 1, "#3f5a3d"); s.rect(0, 59, w, 1, "#4b6641")
     # paths: brick first, so that the gray stone runs unbroken over it
     for b in MAP["branches"]:
@@ -239,7 +241,7 @@ def things():
     t = Wide(44, 60, 6, True); t.tree(22, 58, 1.35, ["#34523a", "#4b7048", "#658a55"], "#4a3636"); out["tree"] = night(t.im.crop(t.im.getbbox()))
     c = Wide(26, 13, 2, True)  # the long wooden benches from the photo
     c.rect(0, 0, 26, 6, "#8d8278"); c.rect(0, 2, 26, 1, "#6f665f"); c.rect(0, 4, 26, 1, "#6f665f"); c.rect(0, 6, 26, 6, "#b5b3ac"); c.rect(0, 11, 26, 1, "#85837d"); out["bench"] = night(c.im)
-    for i, (_, _, w, h) in enumerate(((0, 0, 8, 36), (0, 0, 8, 38))):  # field-stone walls
+    for i, (w, h) in enumerate(sorted({(w, h) for _, _, w, h in MAP["walls"]})):  # field-stone walls
         s = Wide(w, h + 7, 5 + i, True); s.rect(0, 0, w, h + 7, "#8f7a5c")
         for _ in range(60): s.rect(s.r.randrange(w - 1), s.r.randrange(h + 7), 3, 2, s.r.choice(["#b99c72", "#7b674c", "#c4ab83", "#94795a"]))
         s.rect(0, 0, w, h, "#cbb58f"); s.rect(0, 0, 1, h, "#e0cda8"); s.rect(w - 1, 0, 1, h, "#a18a66")
@@ -250,6 +252,17 @@ def things():
         if flag: s.rect(8, 13, 7, 14, flag); s.rect(9, 18, 5, 1, "#ffffff" if name == "flag" else "#7a4a10")
         out[name] = s.im
     return out
+
+
+def hidden_edges():
+    """Shadow around the edges of the screen, shown while Alethia is hiding."""
+    im = Image.new("RGBA", (320, 180)); px = im.load()
+    for y in range(180):
+        for x in range(320):
+            v = math.hypot((x - 159.5) / 226, (y - 89.5) / 127)  # 1 in the corners
+            step = math.floor(max(0, v - .42) / .58 * 8 + (.25 if (x + y) % 2 else .75))  # checkered between steps
+            px[x, y] = rgb("#05040f") + (min(8, step) * 25,)
+    return im
 
 
 COP = dict(mc.NA, t="#3f66c4", T="#2f4f9e", j="#27386f", J="#1d2a55", k="#1b1826", K="#0f0d16", h="#5a3d2c", H="#6f4d38", n="#432c20")
@@ -282,7 +295,7 @@ def stepping(im, left):
 
 
 def draw(save):
-    save(ground(), "night_campus")
+    save(ground(), "night_campus"); save(hidden_edges(), "hidden_edges")
     for name, im in things().items(): save(im, name)
     for who in ("al", "na"):
         for name, back in (("down", False), ("up", True)):

@@ -1,7 +1,8 @@
 import Phaser from 'phaser';
-import source from '../dialogue.txt?raw';
-import { parseDialogue } from '../dialogue.js';
+import { dialogue, showStory } from '../story.js';
 import { COLORS, DialogueBox, button, onAction, text } from '../ui.js';
+
+const STORM = [0xffffff, 0x8c78b4]; // how the scenery is tinted on a clear day, and while Jerry is about
 
 /** What every level shares: the menu button, hearts, messages, dialogue, and winning or losing. */
 export class LevelScene extends Phaser.Scene {
@@ -15,11 +16,13 @@ export class LevelScene extends Phaser.Scene {
   begin(introKey, start) {
     onAction(this, () => this.press(), () => this.release());
     if (this.retry) start();
-    else this.talk(introKey, start);
+    else {
+      this.cameras.main.fadeIn(400);
+      this.talk(introKey, start);
+    }
   }
 
   drawShared() {
-    this.dialogue = parseDialogue(source);
     const toMenu = () => this.scene.start('Title');
     const menu = button(this, 4, 4, 'Menu', toMenu);
     this.input.keyboard.on('keydown-ESC', toMenu);
@@ -36,7 +39,7 @@ export class LevelScene extends Phaser.Scene {
   talk(key, done) {
     this.state = 'talking';
     this.say('');
-    this.box = new DialogueBox(this, this.dialogue[key], done, this.dialogueY);
+    this.box = new DialogueBox(this, dialogue[key], done, this.dialogueY);
   }
 
   /** Shows a short message on a dark strip, or clears it. */
@@ -77,6 +80,13 @@ export class LevelScene extends Phaser.Scene {
     }
   }
 
+  /** Tints scenery between a clear day (0) and Jerry's storm (1). */
+  darken(parts, share) {
+    const [clear, dark] = STORM.map((c) => Phaser.Display.Color.ValueToColor(c));
+    const { r, g, b } = Phaser.Display.Color.Interpolate.ColorWithColor(clear, dark, 100, share * 100);
+    for (const part of parts) part.setTint(Phaser.Display.Color.GetColor(r, g, b));
+  }
+
   end(state, words, y) {
     this.state = state;
     this.canContinue = false;
@@ -88,7 +98,7 @@ export class LevelScene extends Phaser.Scene {
   press() {
     if (this.state === 'talking') this.box.advance();
     else if (this.state === 'lost') this.canContinue && this.scene.restart({ retry: true });
-    else if (this.state === 'done') this.canContinue && this.scene.start(this.nextScene, { retry: false });
+    else if (this.state === 'done') this.canContinue && showStory(this, this.nextScene, this.nextScene);
     else return false;
     return true;
   }

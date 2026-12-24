@@ -4,7 +4,7 @@
   "sizes": { "count": 58, "smallest": 0.03, "largest": 1.35 },
   "building": { "length": 16, "slices": 4, "every": 18 },
   "town": 2050,
-  "campus": 3330,
-  "length": 3500,
+  "campus": 3430,
+  "length": 3600,
   "dormAhead": 23.4
 }

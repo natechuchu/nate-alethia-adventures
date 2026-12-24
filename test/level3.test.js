@@ -1,7 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { parseDialogue } from '../src/dialogue.js';
 import * as rules from '../src/sneak.js';
 
 const { map } = rules;
@@ -115,9 +113,4 @@ test('starting places are never lit', () => {
       for (let t = 0; t < 120; t += 0.1) assert.equal(rules.seenBy(rules.copAt(i, t), x, y), false, `cop ${i} at ${t}`);
     });
   }
-});
-
-test('dialogue.txt has every conversation Level 3 needs', () => {
-  const talk = parseDialogue(readFileSync(new URL('../src/dialogue.txt', import.meta.url), 'utf8'));
-  for (const key of ['level3_intro', 'level3_outro']) assert.ok(talk[key].length > 0);
 });

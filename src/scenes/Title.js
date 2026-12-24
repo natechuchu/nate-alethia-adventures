@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { isUnlocked } from '../progress.js';
+import { showStory } from '../story.js';
 import { COLORS, onActionKey, text } from '../ui.js';
 
 // Add each new level here and it appears on the title screen.
@@ -9,7 +10,7 @@ const LEVELS = [
   { scene: 'Level3', name: 'Level 3: Escape LUPD' },
   { scene: 'Level4', name: 'Level 4: The Drive Home' },
   { scene: 'Level5', name: 'Level 5: Sharptop Hike' },
-  { scene: 'Level6', name: 'Level 6: Jerry' },
+  { scene: 'Level5', data: { atSummit: true }, name: 'Level 6: Jerry' }, // opens with Jerry's arrival, then the fight
 ];
 const ROW_HEIGHT = 15;
 const LIST_MIDDLE = 112;
@@ -27,7 +28,7 @@ export class Title extends Phaser.Scene {
 
     const open = LEVELS.filter((_, i) => isUnlocked(i + 1));
     const top = Math.round(LIST_MIDDLE - (open.length * ROW_HEIGHT) / 2);
-    const start = (i) => this.scene.start(open[i].scene, { retry: false });
+    const start = (i) => showStory(this, `level${i + 1}`, open[i].scene, open[i].data);
     let chosen = 0;
 
     const rows = open.map(({ name }, i) => {
