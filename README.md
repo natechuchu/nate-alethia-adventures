@@ -6,4 +6,6 @@ A pixel-art love story played in the browser. The design is in [docs/game-plan.m
 - `npm test`: check the rules and the difficulty
 - `npm run assets`: redraw the images (needs Python with Pillow)
 
-All dialogue is in [src/dialogue.txt](src/dialogue.txt).
+All dialogue and the black screens between levels are in [docs/dialogue.md](docs/dialogue.md). The game reads that file directly.
+
+Every push to `main` tests the game and publishes it on GitHub Pages ([deploy.yml](.github/workflows/deploy.yml)).
