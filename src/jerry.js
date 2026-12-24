@@ -11,7 +11,12 @@ export const TIRED_SECONDS = 2.8; // each shot does double damage
 export const JERRY = { x: 262, hand: { x: 234, y: 112 } };
 export const AREA = { ground: 150, left: 16, right: 204 };
 
-const SHOT = { every: 0.36, speed: 270, x: 20, y: -22 }; // where it leaves the blaster, measured from Nate's feet
+/** every: seconds between shots. damage: what one shot takes off Jerry's health. A rocket flies through any candy. */
+export const WEAPONS = {
+  blaster: { every: 0.36, speed: 270, damage: 1 },
+  rocket: { every: 1.5, speed: 220, damage: 10 }, // an easter egg
+};
+const MUZZLE = { x: 20, y: -22 }; // where shots start, measured from Nate's feet
 const JERRY_EDGE = JERRY.x - 20;
 const BODY = { halfWidth: 6, height: 36 };
 const FORGIVE = 2;
@@ -63,7 +68,8 @@ export function newFight(random = Math.random) {
     health: HEALTH,
     hearts: HEARTS,
     safe: 0,
-    cooldown: 0,
+    weapon: 'blaster',
+    cooldown: 0, // seconds until Nate can fire again
     player: { x: 60, y: AREA.ground, vy: 0, facing: 1, moving: false },
     candy: [],
     shots: [],
@@ -107,16 +113,27 @@ function touches(c, player) {
   return dx * dx + dy * dy < r * r;
 }
 
+/** Swaps between the blaster and the rocket launcher. A reload that has started still has to finish. */
+export function switchWeapon(run) {
+  run.weapon = run.weapon === 'blaster' ? 'rocket' : 'blaster';
+}
+
 function moveShots(run, input, dt, events) {
   run.cooldown = Math.max(0, run.cooldown - dt);
   if (input.fire && run.cooldown === 0) {
-    run.cooldown = SHOT.every;
-    run.shots.push({ id: run.nextId++, x: run.player.x + SHOT.x, y: run.player.y + SHOT.y });
+    run.cooldown = WEAPONS[run.weapon].every;
+    run.shots.push({ id: run.nextId++, weapon: run.weapon, x: run.player.x + MUZZLE.x, y: run.player.y + MUZZLE.y });
     events.push({ type: 'fire' });
   }
   run.shots = run.shots.filter((shot) => {
-    shot.x += SHOT.speed * dt;
-    const blocker = run.candy.find((c) => Math.hypot(c.x - shot.x, c.y - shot.y) < CANDY[c.kind].r + 4);
+    const { speed, damage: power } = WEAPONS[shot.weapon];
+    shot.x += speed * dt;
+    const inTheWay = (c) => Math.hypot(c.x - shot.x, c.y - shot.y) < CANDY[c.kind].r + 4;
+    if (shot.weapon === 'rocket') {
+      for (const candy of run.candy.filter(inTheWay)) events.push({ type: 'pop', candy });
+      run.candy = run.candy.filter((c) => !inTheWay(c));
+    }
+    const blocker = run.candy.find(inTheWay);
     if (blocker) {
       blocker.cracks = (blocker.cracks ?? 0) + 1;
       if (blocker.cracks >= CANDY[blocker.kind].shots) {
@@ -126,7 +143,7 @@ function moveShots(run, input, dt, events) {
       return false;
     }
     if (shot.x < JERRY_EDGE) return true;
-    const damage = run.phase === 'tired' ? 2 : 1;
+    const damage = run.phase === 'tired' ? 2 * power : power;
     run.health = Math.max(0, run.health - damage);
     events.push({ type: 'damage', damage, shot });
     return false;

@@ -19,7 +19,7 @@ export class Level1 extends LevelScene {
   }
 
   create() {
-    this.game_ = rules.newGame();
+    this.run = rules.newGame();
     this.phase = 0;
     this.hoop = rules.hoopAt(0, 0);
     this.leftover = 0;
@@ -58,7 +58,7 @@ export class Level1 extends LevelScene {
   }
 
   refreshHud() {
-    const { baskets, hearts, misses } = this.game_;
+    const { baskets, hearts, misses } = this.run;
     this.showHearts(hearts);
     this.score.setText(`${baskets}/${rules.GOAL}`);
     this.score.setX(Math.round(160 - this.score.width / 2));
@@ -128,7 +128,7 @@ export class Level1 extends LevelScene {
   }
 
   moveHoop(dt) {
-    const stage = rules.stageFor(this.game_.baskets);
+    const stage = rules.stageFor(this.run.baskets);
     this.phase += rules.HOOP_SPEED[stage] * dt;
     const target = rules.hoopAt(stage, this.phase);
     // Ease toward the path, so the hoop doesn't jump when the stage changes.
@@ -145,15 +145,15 @@ export class Level1 extends LevelScene {
 
   finishShot(made) {
     this.counted = true;
-    const stageBefore = rules.stageFor(this.game_.baskets);
-    const result = rules.recordShot(this.game_, made);
+    const stageBefore = rules.stageFor(this.run.baskets);
+    const result = rules.recordShot(this.run, made);
     this.refreshHud();
     if (made) {
       this.nate.setTexture('na_up');
       this.tweens.add({ targets: this.nate, y: FEET_Y - 6, duration: 130, yoyo: true, repeat: 1 });
     }
     if (result === 'heart' || result === 'lost') this.cameras.main.shake(160, 0.006);
-    const faster = rules.stageFor(this.game_.baskets) > stageBefore;
+    const faster = rules.stageFor(this.run.baskets) > stageBefore;
     this.say(result === 'heart' ? '3 misses: lost a heart' : faster ? 'Nice! The hoop speeds up' : made ? 'Swish!' : 'Miss');
     this.time.delayedCall(result === 'heart' || faster ? 1100 : 750, () => this.afterShot(result));
   }

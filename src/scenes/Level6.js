@@ -36,6 +36,7 @@ export class Level6 extends LevelScene {
     this.jerry = this.add.image(rules.JERRY.x, ground + 1, 'jerry_idle').setOrigin(0.5, 1).setDepth(3);
     this.alethia = this.add.image(288, 72, 'al_front').setOrigin(0.5, 1).setDepth(4);
     this.bubble = this.add.image(288, 51, 'gum_bubble').setDepth(5);
+    this.reloadBar = this.add.graphics().setDepth(8);
     this.shadow = this.add.ellipse(0, ground, 24, 6, 0x0a0716, 0.3).setDepth(1);
     this.nate = this.add.image(0, 0, 'na_aim0').setOrigin(0.5, 1).setDepth(6);
     this.speech = this.add.graphics().setDepth(14);
@@ -47,6 +48,7 @@ export class Level6 extends LevelScene {
     this.healthBar = this.add.rectangle(BAR.x, 9, BAR.width, 5, 0xe8455a).setOrigin(0).setDepth(19);
     this.keys = this.input.keyboard.addKeys('LEFT,RIGHT,UP,A,D,W');
     for (const key of ['UP', 'W']) this.keys[key].on('down', () => { this.wantsJump = true; });
+    this.input.keyboard.on('keydown', (e) => { if (e.key === '!' && !e.repeat) this.switchWeapon(); });
     this.draw(0);
     this.cameras.main.fadeIn(350);
     this.retry = true; // the story so far was told at the end of the climb
@@ -57,6 +59,13 @@ export class Level6 extends LevelScene {
     this.state = 'playing';
     this.taunt();
     this.tip('Arrow keys to move and jump\nHold Space to fire your blaster', 4000);
+  }
+
+  /** An easter egg: ! swaps the blaster for a rocket launcher, and back. */
+  switchWeapon() {
+    if (this.state !== 'playing') return;
+    rules.switchWeapon(this.run);
+    this.tip(this.run.weapon === 'rocket' ? 'Rocket launcher!' : 'Blaster', 1200);
   }
 
   press() {
@@ -132,9 +141,20 @@ export class Level6 extends LevelScene {
   }
 
   damage(shot, amount) {
-    this.burst(shot.x, shot.y, amount > 1 ? COLORS.gold : 0xff8a8a, amount > 1 ? 8 : 4);
+    if (shot.weapon === 'rocket') this.explode(shot.x + 8, shot.y);
+    else this.burst(shot.x, shot.y, amount > 1 ? COLORS.gold : 0xff8a8a, amount > 1 ? 8 : 4);
     this.jerry.setTintFill(0xffd0d4);
     this.time.delayedCall(50, () => this.jerry.clearTint());
+  }
+
+  explode(x, y) {
+    this.cameras.main.shake(140, 0.005);
+    for (const [color, size] of [[0xf28a2e, 22], [COLORS.gold, 14], [COLORS.white, 7]]) {
+      const ball = this.add.circle(x, y, size, color).setDepth(8).setScale(0.3);
+      this.tweens.add({ targets: ball, scale: 1, duration: 110, ease: 'Quad.easeOut' });
+      this.tweens.add({ targets: ball, alpha: 0, delay: 110, duration: 160, onComplete: () => ball.destroy() });
+    }
+    this.burst(x, y, 0xf28a2e, 10);
   }
 
   hit(candy) {
@@ -160,7 +180,9 @@ export class Level6 extends LevelScene {
     const { player } = run;
     const airborne = player.y < ground;
     this.walked = player.moving ? this.walked + dt * 9 : 0;
-    this.nate.setTexture(airborne ? 'na_aim_jump' : `na_aim${player.moving ? Math.floor(this.walked) % 4 : 1}`);
+    const hold = run.weapon === 'blaster' ? 'aim' : run.cooldown > 0 ? 'reload' : 'launch';
+    this.nate.setTexture(`na_${hold}${airborne ? '_jump' : player.moving ? Math.floor(this.walked) % 4 : 1}`);
+    this.drawReload();
     this.nate.setPosition(Math.round(player.x), Math.round(player.y) + 1);
     this.nate.setAlpha(run.safe > 0 && run.phase !== 'lost' && Math.floor(run.safe * 12) % 2 ? 0.35 : 1);
     this.shadow.setX(Math.round(player.x)).setScale(airborne ? 0.7 : 1);
@@ -170,6 +192,17 @@ export class Level6 extends LevelScene {
     this.alethia.setY(72 + bob);
     this.jerry.setScale(1, run.phase === 'tired' ? 1 - 0.02 * (1 + Math.sin(this.time.now / 90)) : 1);
     this.drawThings();
+  }
+
+  /** A small bar over Nate's head that fills while a rocket reloads. */
+  drawReload() {
+    const { cooldown, phase, player } = this.run;
+    this.reloadBar.clear();
+    if (cooldown <= rules.WEAPONS.blaster.every || phase === 'won' || phase === 'lost') return;
+    const [x, y] = [Math.round(player.x) - 10, Math.round(player.y) - 51];
+    const share = 1 - cooldown / rules.WEAPONS.rocket.every;
+    this.reloadBar.fillStyle(COLORS.ink).fillRect(x - 1, y - 1, 22, 5);
+    this.reloadBar.fillStyle(COLORS.gold).fillRect(x, y, Math.round(20 * share), 3);
   }
 
   /** Keeps one sprite for each candy and shot. */
@@ -184,7 +217,7 @@ export class Level6 extends LevelScene {
     for (const t of things) {
       let sprite = this.sprites.get(t.id);
       if (!sprite) {
-        const name = !t.kind ? 'bolt' : `candy_${t.kind}${['mint', 'jaw'].includes(t.kind) ? '' : t.look}`;
+        const name = t.weapon ? { blaster: 'bolt', rocket: 'rocket' }[t.weapon] : `candy_${t.kind}${['mint', 'jaw'].includes(t.kind) ? '' : t.look}`;
         sprite = this.add.image(0, 0, name).setDepth(t.kind ? 7 : 6.5);
         this.sprites.set(t.id, sprite);
       }

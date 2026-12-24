@@ -28,12 +28,22 @@ export class LevelScene extends Phaser.Scene {
     this.input.keyboard.on('keydown-ESC', toMenu);
     const heartsX = menu.x + menu.width + 5;
     this.hearts = [0, 1, 2].map((i) => this.add.image(heartsX + i * 11, 7, 'heart').setOrigin(0).setDepth(18).setScrollFactor(0));
+    this.input.keyboard.on('keydown', (e) => { if (e.key === '*' && !e.repeat) this.heal(); });
     this.panel = this.add.graphics().setDepth(19).setScrollFactor(0);
     this.message = text(this, 160, 40, '').setCenterAlign();
   }
 
   showHearts(count) {
     this.hearts.forEach((h, i) => h.setTexture(i < count ? 'heart' : 'heart_empty'));
+  }
+
+  /** An easter egg: each * brings back one lost heart, but not after losing the last one. */
+  heal() {
+    const { run, hearts } = this;
+    if (run.hearts <= 0 || run.hearts >= hearts.length) return;
+    run.hearts += 1;
+    this.showHearts(run.hearts);
+    this.tweens.add({ targets: hearts[run.hearts - 1], y: { from: 1, to: 7 }, duration: 300, ease: 'Bounce.easeOut' });
   }
 
   talk(key, done) {

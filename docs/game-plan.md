@@ -48,6 +48,8 @@ Status: draft. Items marked **(proposed)** are suggestions that have not been co
 - **Menu:** the title screen lists the levels you can play. A Menu button in the top left corner of every level (or Esc) returns to it.
 - **First few seconds:** each level opens with a safe moment that shows its controls.
 
+- **Easter eggs:** pressing `*` in any level brings back one lost heart, up to 3. Pressing `!` in Level 6 swaps Nate's blaster for a rocket launcher, and back. A rocket does 10 times the damage and flies through any candy, but takes 1.5 seconds to reload.
+
 All numbers below are starting points to adjust once we can play them.
 
 ## Level 1: Love Hoops

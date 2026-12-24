@@ -1,4 +1,4 @@
-"""Draws Levels 5 and 6: Sharptop, its floating rocks, Jerry the gummy bear, his candy and Nate's blaster."""
+"""Draws Levels 5 and 6: Sharptop, its floating rocks, Jerry the gummy bear, his candy and Nate's weapons."""
 import json, math, os, random
 from PIL import Image, ImageDraw
 from make_concepts import OUTLINE, Scene, mix, paint, rgb, side
@@ -194,6 +194,27 @@ def aiming(stride):
     return im
 
 
+def launcher(loaded):
+    """A rocket launcher that rests on his shoulder. The rocket's red nose shows while it is loaded."""
+    tip = ["rr..", "rRr.", "rRRr", "rRr.", "rr.."] if loaded else ["...."] * 5
+    tube = ["gg.................ggg", "gGGGGGGyyGGGGGGGGGGGGg", "gggggggyygggggggggggdg", "dgggggdyydgggggggdddd.", "dd.................ddd"]
+    grip = [".......kk.......kk....", "................kk...."]
+    return paint([t + n for t, n in zip(tube, tip)] + [g + "...." for g in grip],
+                 {"g": "#5f7d4a", "G": "#8fb06a", "d": "#3f5638", "y": "#ffcf3f", "k": "#4a4658", "r": "#c8202f", "R": "#ff6a5a"}, INK)
+
+
+def shouldering(stride, loaded):
+    """Nate holding the rocket launcher, widened evenly like `aiming`."""
+    nate = side("A", "na", arm="hold", stride=stride); im = Image.new("RGBA", (nate.width + 24, nate.height)); im.paste(nate, (12, 0))
+    gun = launcher(loaded); im.paste(gun, (14, 18), gun)
+    return im
+
+
+def rocket():
+    return paint(["......rr.......", "oy..wwwwwwwrr..", "yYYywWWWWWWrRr.", "oy..wwwwwwwrr..", "......rr......."],
+                 {"o": "#f28a2e", "y": "#ffcf3f", "Y": "#fff6c8", "w": "#c9ced8", "W": "#ffffff", "r": "#c8202f", "R": "#ff6a5a"}, INK)
+
+
 def draw(save):
     save(sky(), "peak_sky"); save(ridges(), "peak_ridges"); save(cloud_sea(), "cloud_sea"); save(face(), "sharptop")
     save(floor(True), "floor_moss"); save(floor(False), "floor_rock"); save(boulder(), "boulder")
@@ -204,4 +225,8 @@ def draw(save):
     save(gum_bubble(), "gum_bubble"); candy(save)
     for i, stride in enumerate((4, 1, -4, 1)): save(aiming(stride), f"na_aim{i}")
     save(aiming(3), "na_aim_jump"); save(side("A", "na", stride=3, arm="up"), "na_jump")
+    for name, loaded in (("launch", True), ("reload", False)):
+        for i, stride in enumerate((4, 1, -4, 1)): save(shouldering(stride, loaded), f"na_{name}{i}")
+        save(shouldering(3, loaded), f"na_{name}_jump")
+    save(rocket(), "rocket")
     save(paint(["cCCCCCc", "CwwwwwC", "cCCCCCc"], {"c": "#2f9fd0", "C": "#7fe6ff", "w": "#ffffff"}, None), "bolt")

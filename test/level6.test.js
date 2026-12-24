@@ -26,9 +26,9 @@ function safety(run, move) {
 }
 
 /** `react` is seconds between decisions; `slip` is the chance of a random one; `fire` is the share of time spent shooting. */
-function play(seed, { react = 0.1, slip = 0, hearts = rules.HEARTS, fire = 1, bot = true, limit = 400 } = {}) {
+function play(seed, { react = 0.1, slip = 0, hearts = rules.HEARTS, fire = 1, bot = true, limit = 400, weapon = 'blaster' } = {}) {
   const run = rules.newFight(seeded(seed));
-  run.hearts = hearts;
+  Object.assign(run, { hearts, weapon });
   const dice = seeded(seed + 999);
   const hits = {};
   const seen = new Set();
@@ -111,4 +111,29 @@ test('gumballs take three shots, peppermints never break, and hurt more while Je
   assert.equal(run.health, rules.HEALTH);
   Object.assign(run, { phase: 'tired', time: 0 });
   assert.equal(shoot(null).find((e) => e.type === 'damage').damage, 2);
+});
+
+test('the rocket launcher fires slowly but beats Jerry much sooner', () => {
+  const { blaster, rocket } = rules.WEAPONS;
+  assert.ok(rocket.damage >= 5 * blaster.damage && rocket.every >= 3 * blaster.every);
+  const seconds = (weapon) => average(seeds(24).map((seed) => {
+    const fight = play(seed, { react: 0.25, slip: 0.15, fire: 0.7, hearts: 99, weapon });
+    assert.equal(fight.phase, 'won');
+    return fight.seconds;
+  }));
+  const [slow, fast] = [seconds('blaster'), seconds('rocket')];
+  console.log(`average fight: ${slow.toFixed(0)}s with the blaster, ${fast.toFixed(0)}s with the rocket launcher`);
+  assert.ok(fast < slow * 0.6);
+});
+
+test('a rocket flies through candy that never breaks, and swapping weapons does not skip its reload', () => {
+  const run = rules.newFight(() => 0.5);
+  rules.switchWeapon(run);
+  run.candy = [{ id: 0, kind: 'jaw', x: 120, y: run.player.y - 22, vx: 0, vy: 0, gravity: 0 }];
+  const events = rules.step(run, { fire: true }, DT);
+  rules.switchWeapon(run);
+  for (let t = 0; t < 1.3; t += DT) events.push(...rules.step(run, { fire: true }, DT));
+  assert.equal(events.filter((e) => e.type === 'fire').length, 1);
+  assert.equal(events.filter((e) => e.type === 'pop').length, 1);
+  assert.equal(events.find((e) => e.type === 'damage').damage, rules.WEAPONS.rocket.damage);
 });
