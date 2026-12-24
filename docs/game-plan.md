@@ -67,7 +67,7 @@ All numbers below are starting points to adjust once we can play them.
 | 4 to 7 | Moves faster, and toward and away from you |
 | 8 to 10 | Changes speed and direction |
 
-## Level 2: Leave On Read
+## Level 2: Left On Read
 
 **Story:** Nate keeps texting. Alethia is trying to ignore him.
 **Setting:** the campus lawn on a sunny day, seen from the side, with the Freedom Tower in the middle. Nate stands on its roof.
@@ -88,7 +88,7 @@ All numbers below are starting points to adjust once we can play them.
 | 2 | Texts, hearts and typing bubbles, faster. At least 6 sliding messages, starting after 4 seconds |
 | 3 | Everything from the start, faster again, with at least 6 sliding messages |
 
-## Level 3: Escape LUPD
+## Level 3: Curfew Crisis
 
 **Story:** they sneak back to the dorms after dark.
 **Setting:** campus at night. They start at the front doors of the Jerry Falwell Library and head left to Alethia's dorm. The main sidewalk is gray stone, with red brick sidewalks branching off it.
@@ -110,7 +110,7 @@ All numbers below are starting points to adjust once we can play them.
 
 The layout is in `src/level3_map.json`. After changing it, run `npm run assets` to redraw the campus.
 
-## Level 4: The Drive Home
+## Level 4: Lola and Us
 
 **Story:** Nate drives Alethia safely back to her dorm.
 **Setting:** a tree-lined country road at dusk, seen from behind a white sedan. The road winds through hills, then becomes a town street with stores, restaurants and apartments. It ends at Alethia's dorm, the same building as in Level 3.
@@ -132,7 +132,7 @@ The layout is in `src/level3_map.json`. After changing it, run `npm run assets` 
 
 There are no cops, chases or hiding in this level.
 
-## Level 5: Sharptop Hike
+## Level 5: Tip-Top Sharptop
 
 **Story:** a hike up the mountain, with a surprise at the top.
 **Setting:** Sharptop at sunrise, seen from the side.
@@ -159,7 +159,7 @@ There are no cops, chases or hiding in this level.
 
 **At the summit:** Jerry the gummy bear interrupts. After a short dialogue, he traps Alethia in a bubblegum bubble, the sky turns dark, and Level 6 begins right away. Choosing Level 6 on the title screen starts here, so this scene is never skipped.
 
-## Level 6: Jerry
+## Level 6: Jerry's Revenge
 
 **Story:** Nate fights a giant gummy bear to free Alethia.
 **Setting:** the bare rock summit above the clouds, with no way back down.

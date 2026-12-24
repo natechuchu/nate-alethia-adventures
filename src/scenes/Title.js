@@ -6,11 +6,11 @@ import { COLORS, onActionKey, text } from '../ui.js';
 // Add each new level here and it appears on the title screen.
 const LEVELS = [
   { scene: 'Level1', name: 'Level 1: Love Hoops' },
-  { scene: 'Level2', name: 'Level 2: Leave On Read' },
-  { scene: 'Level3', name: 'Level 3: Escape LUPD' },
-  { scene: 'Level4', name: 'Level 4: The Drive Home' },
-  { scene: 'Level5', name: 'Level 5: Sharptop Hike' },
-  { scene: 'Level5', data: { atSummit: true }, name: 'Level 6: Jerry' }, // opens with Jerry's arrival, then the fight
+  { scene: 'Level2', name: 'Level 2: Left On Read' },
+  { scene: 'Level3', name: 'Level 3: Curfew Crisis' },
+  { scene: 'Level4', name: 'Level 4: Lola and Us' },
+  { scene: 'Level5', name: 'Level 5: Tip-Top Sharptop' },
+  { scene: 'Level5', data: { atSummit: true }, name: "Level 6: Jerry's Revenge" }, // opens with Jerry's arrival, then the fight
 ];
 const ROW_HEIGHT = 15;
 const LIST_MIDDLE = 112;
@@ -33,11 +33,11 @@ export class Title extends Phaser.Scene {
 
     const rows = open.map(({ name }, i) => {
       const y = top + i * ROW_HEIGHT;
-      const back = this.add.rectangle(80, y, 160, ROW_HEIGHT - 1, COLORS.ink).setOrigin(0);
+      const back = this.add.rectangle(70, y, 180, ROW_HEIGHT - 1, COLORS.ink).setOrigin(0);
       back.setInteractive({ useHandCursor: true });
       back.on('pointerover', () => choose(i));
       back.on('pointerdown', () => start(i));
-      return { back, label: text(this, 90, y + 2, name) };
+      return { back, label: text(this, 80, y + 2, name) };
     });
     const choose = (i) => {
       chosen = Phaser.Math.Wrap(i, 0, open.length);
