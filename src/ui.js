@@ -42,7 +42,8 @@ export function button(scene, x, y, label, onClick) {
   return back;
 }
 
-function wrap(words, width) {
+/** Breaks words into lines of at most `width` letters. */
+export function wrap(words, width) {
   const lines = [''];
   for (const word of words.split(' ')) {
     const last = lines[lines.length - 1];

@@ -1,0 +1,50 @@
+{
+  "height": 1556,
+  "ground": 1526,
+  "ledges": [
+    { "x": 160, "h": 0, "w": 320, "kind": "ground" },
+    { "x": 130, "h": 34, "w": 72, "kind": "ledge" },
+    { "x": 216, "h": 70, "w": 64, "kind": "ledge" },
+    { "x": 282, "h": 108, "w": 56, "kind": "ledge" },
+    { "x": 204, "h": 146, "w": 56, "kind": "ledge" },
+    { "x": 128, "h": 182, "w": 56, "kind": "ledge" },
+    { "x": 50, "h": 218, "w": 72, "kind": "ledge" },
+    { "x": 134, "h": 256, "w": 56, "kind": "slide", "range": 34, "seconds": 5 },
+    { "x": 236, "h": 292, "w": 88, "kind": "ledge" },
+
+    { "x": 150, "h": 330, "w": 48, "kind": "slide", "range": 48, "seconds": 4.8 },
+    { "x": 50, "h": 366, "w": 56, "kind": "ledge" },
+    { "x": 132, "h": 404, "w": 48, "kind": "slide", "range": 42, "seconds": 4.4 },
+    { "x": 222, "h": 440, "w": 48, "kind": "slide", "range": 40, "seconds": 4 },
+    { "x": 290, "h": 476, "w": 48, "kind": "ledge" },
+    { "x": 214, "h": 526, "w": 48, "kind": "lift", "range": 26, "seconds": 4.4 },
+    { "x": 130, "h": 576, "w": 56, "kind": "ledge" },
+    { "x": 204, "h": 612, "w": 48, "kind": "slide", "range": 52, "seconds": 4.4 },
+    { "x": 72, "h": 648, "w": 88, "kind": "ledge" },
+
+    { "x": 160, "h": 686, "w": 56, "kind": "ledge" },
+    { "x": 230, "h": 722, "w": 48, "kind": "crumble" },
+    { "x": 288, "h": 760, "w": 56, "kind": "ledge" },
+    { "x": 214, "h": 796, "w": 48, "kind": "crumble" },
+    { "x": 142, "h": 832, "w": 48, "kind": "crumble" },
+    { "x": 64, "h": 868, "w": 72, "kind": "ledge" },
+    { "x": 144, "h": 906, "w": 56, "kind": "ledge" },
+    { "x": 214, "h": 942, "w": 48, "kind": "crumble" },
+    { "x": 268, "h": 980, "w": 88, "kind": "ledge" },
+
+    { "x": 178, "h": 1018, "w": 48, "kind": "slide", "range": 44, "seconds": 4 },
+    { "x": 84, "h": 1054, "w": 56, "kind": "ledge" },
+    { "x": 34, "h": 1092, "w": 56, "kind": "ledge" },
+    { "x": 116, "h": 1130, "w": 48, "kind": "slide", "range": 42, "seconds": 3.8 },
+    { "x": 208, "h": 1166, "w": 56, "kind": "ledge" },
+    { "x": 276, "h": 1214, "w": 48, "kind": "lift", "range": 24, "seconds": 4 },
+    { "x": 192, "h": 1262, "w": 48, "kind": "slide", "range": 46, "seconds": 3.8 },
+    { "x": 100, "h": 1298, "w": 56, "kind": "ledge" },
+    { "x": 180, "h": 1336, "w": 48, "kind": "slide", "range": 40, "seconds": 3.8 },
+    { "x": 160, "h": 1376, "w": 320, "kind": "summit" }
+  ],
+  "boulders": [
+    { "from": 640, "to": 1010, "every": 2.9 },
+    { "from": 1010, "to": 1345, "every": 2.6 }
+  ]
+}

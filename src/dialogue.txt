@@ -34,3 +34,29 @@ Alethia: (Placeholder: Alethia asks him to drive safely.)
 [level4_outro]
 Alethia: (Placeholder: Alethia thanks Nate for the ride.)
 Nate: (Placeholder: Nate says goodnight.)
+
+[level5_intro]
+Nate: (Placeholder: Nate says they should hike Sharptop.)
+Alethia: (Placeholder: Alethia races him to the top.)
+
+# At the top of the mountain. Jerry captures Alethia right after the last line.
+[level5_summit]
+Alethia: (Placeholder: Alethia loves the view.)
+Jerry: (Placeholder: Jerry the gummy bear introduces himself.)
+Nate: (Placeholder: Nate can't believe it is a gummy bear.)
+Jerry: (Placeholder: Jerry says he is taking Alethia.)
+
+# Jerry says one of these before each attack, in order, then starts over.
+# Keep them short. You can add as many as you like.
+[level6_taunts]
+Jerry: (Taunt 1)
+Jerry: (Taunt 2)
+Jerry: (Taunt 3)
+Jerry: (Taunt 4)
+Jerry: (Taunt 5)
+Jerry: (Taunt 6)
+
+[level6_outro]
+Alethia: (Placeholder: Alethia thanks Nate for saving her.)
+Nate: (Placeholder: Nate says something sweet.)
+Alethia: (Placeholder: Alethia has the last word.)

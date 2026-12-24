@@ -129,14 +129,7 @@ export class Level2 extends LevelScene {
     this.sprites.get(message.id)?.destroy();
     this.sprites.delete(message.id);
     if (message.x < 0 || message.x > 320) return;
-    for (let i = 0; i < 6; i++) {
-      const bit = this.add.rectangle(message.x, message.y, 3, 3, POP_COLORS[message.kind]).setDepth(6);
-      const angle = Math.PI * (1 + (i + 0.5) / 6);
-      this.tweens.add({
-        targets: bit, x: message.x + Math.cos(angle) * 16, y: message.y + Math.sin(angle) * 14, alpha: 0,
-        duration: 260, onComplete: () => bit.destroy(),
-      });
-    }
+    this.burst(message.x, message.y, POP_COLORS[message.kind]);
   }
 
   clearMessages() {

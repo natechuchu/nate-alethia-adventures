@@ -1,6 +1,6 @@
-# The Adventures of Nate and Alethia: game plan
+# The Adventures of Alethia and Nate: game plan
 
-A single-player love story told through five short levels, played in a web browser. You play as Alethia in every level except Level 4, where you play as Nate.
+A single-player love story told through six short levels, played in a web browser. You play as Alethia, except in Levels 4 and 6, where you play as Nate.
 
 Status: draft. Items marked **(proposed)** are suggestions that have not been confirmed yet.
 
@@ -23,6 +23,7 @@ Status: draft. Items marked **(proposed)** are suggestions that have not been co
 - Round, coiled low bun at the nape of her neck, with the hair swept back past her ears
 - Two loose strands framing her face, one on each side
 - Round gold earrings
+- From the side: a rounded profile with a small nose, and eyes closed in a smile
 - Black V-neck T-shirt, dark navy jeans, light sneakers
 - Played in Levels 1, 2, 3 and 5; passenger in Level 4
 
@@ -31,11 +32,11 @@ Status: draft. Items marked **(proposed)** are suggestions that have not been co
 - White T-shirt, light blue jeans, light sneakers
 - Follows Alethia in Levels 1, 3 and 5. He copies her path a moment later, cannot be hurt or spotted, and never blocks her
 - In Level 2, stands on top of the Freedom Tower, throwing text messages
-- Played in Level 4, driving
+- Played in Level 4, driving, and in Level 6, fighting Jerry
 
 ### Others
 - **Campus cops** (Level 3 only): blue uniform, cap and flashlight
-- **Giant gummy bear** (Level 5 boss): red, see-through and grumpy
+- **Jerry** (Level 6 boss): a giant red gummy bear, shiny and grumpy
 
 ## Rules shared by every level
 
@@ -48,7 +49,7 @@ Status: draft. Items marked **(proposed)** are suggestions that have not been co
 
 All numbers below are starting points to adjust once we can play them.
 
-## Level 1: Basketball
+## Level 1: Love Hoops
 
 **Story:** Alethia and Nate meet for the first time and shoot hoops together.
 **Setting:** a college gym, seen from the side, with the Liberty University logo on the court and a running track looping around the second floor.
@@ -65,7 +66,7 @@ All numbers below are starting points to adjust once we can play them.
 | 4 to 7 | Moves faster, and toward and away from you |
 | 8 to 10 | Changes speed and direction |
 
-## Level 2: Ignore the text messages
+## Level 2: Leave On Read
 
 **Story:** Nate keeps texting. Alethia is trying to ignore him.
 **Setting:** the campus lawn on a sunny day, seen from the side, with the Freedom Tower in the middle. Nate stands on its roof.
@@ -83,10 +84,10 @@ All numbers below are starting points to adjust once we can play them.
 | Wave | What Nate throws |
 |---|---|
 | 1 | Texts, slowly. Hearts join after 10 seconds, and typing bubbles after 22 |
-| 2 | Texts, hearts and typing bubbles, faster. Sliding messages join after 8 seconds |
-| 3 | Everything from the start, faster again |
+| 2 | Texts, hearts and typing bubbles, faster. At least 6 sliding messages, starting after 4 seconds |
+| 3 | Everything from the start, faster again, with at least 6 sliding messages |
 
-## Level 3: Library to the dorms
+## Level 3: Escape LUPD
 
 **Story:** they sneak back to the dorms after dark.
 **Setting:** campus at night. They start at the front doors of the Jerry Falwell Library and head left to Alethia's dorm. The main sidewalk is gray stone, with red brick sidewalks branching off it.
@@ -108,7 +109,7 @@ All numbers below are starting points to adjust once we can play them.
 
 The layout is in `src/level3_map.json`. After changing it, run `npm run assets` to redraw the campus.
 
-## Level 4: The drive home
+## Level 4: The Drive Home
 
 **Story:** Nate drives Alethia safely back to her dorm.
 **Setting:** a tree-lined country road at dusk, seen from behind a white sedan. The road winds through hills, then becomes a town street with stores, restaurants and apartments. It ends at Alethia's dorm, the same building as in Level 3.
@@ -130,32 +131,53 @@ The layout is in `src/level3_map.json`. After changing it, run `npm run assets` 
 
 There are no cops, chases or hiding in this level.
 
-## Level 5: Sharptop
+## Level 5: Sharptop Hike
 
 **Story:** a hike up the mountain, with a surprise at the top.
-**Setting:** misty mountain ridges at sunrise, seen from the side.
+**Setting:** Sharptop at sunrise, seen from the side.
 **You play:** Alethia. Nate climbs behind her.
+**Status:** playable, with placeholder dialogue. The climb takes about 1 to 2 minutes.
 
-### Part 1: the climb (about 90 seconds)
-- **Goal:** reach the summit.
-- **Moves:** run, jump, grab ledges and jump between walls **(wall jump proposed)**.
-- **Obstacles:** gaps, crumbling ledges and falling rocks.
-- **Losing a heart:** falling, or being hit by a rock. After a fall, you return to the last safe ledge.
+- **Goal:** reach the summit. A bar shows how far is left.
+- **Controls:** arrow keys to run, Space or Up to jump. Holding the button jumps higher.
+- **Losing a heart:** being hit by a boulder, or falling off the bottom of the screen. After a fall, you return to the last mossy ledge you stood on.
+- **Losing all three:** the climb restarts from the bottom.
 
-### Part 2: the gummy bear (about 90 seconds)
-- **Goal:** defeat the bear by emptying its health bar.
-- **How it plays:** turns, similar to Undertale.
-  1. **Your turn:** a marker slides across a bar. Press Space near the center to hit harder.
-  2. **The bear's turn:** you control a small heart inside a box, and dodge for about 8 seconds.
-- **Hearts:** refill to 3 before the fight. If you lose, you restart at the fight, not the climb **(proposed)**.
-
-| Bear's health | Its attacks |
+| Rock | What it does |
 |---|---|
-| Full | Small gummies rain down |
-| Two thirds | Gummies bounce around the box |
-| One third | Giant paws slam down, with a warning first |
+| Mossy | Holds still |
+| Blue-gray | Floats, sliding from side to side or up and down, and carries you along |
+| Cracked orange | Shakes, then falls after 1 second. It comes back later |
 
-**Ending:** the bear is defeated, and they enjoy the view together.
+| Stretch | What changes |
+|---|---|
+| Foothills | Mossy ledges, then the first sliding rock |
+| Sliding rocks | Several sliding rocks in a row |
+| Falling boulders | A "!" shows where each boulder will fall, one second ahead. Cracked rocks appear |
+| Near the summit | Sliding rocks and boulders together |
+
+**At the summit:** Jerry the gummy bear interrupts. After a short dialogue, he traps Alethia in a bubblegum bubble, and Level 6 begins right away.
+
+## Level 6: Jerry
+
+**Story:** Nate fights a giant gummy bear to free Alethia.
+**Setting:** the bare rock summit above the clouds, with no way back down.
+**You play:** Nate, with a blaster.
+**Status:** playable, with placeholder dialogue. A fight takes about 90 seconds.
+
+- **Goal:** empty Jerry's health bar.
+- **Controls:** left and right arrows to move, Up to jump, Space to fire. Holding Space keeps firing.
+- **How it plays:** in turns, similar to Undertale. Jerry taunts, throws one kind of candy for 7 seconds, then gets tired. Shots do double damage while he is tired.
+- **Blocking:** one shot breaks a gumdrop or jelly bean, and three break a gumball. Peppermints and jawbreakers never break.
+- **Hearts:** you start with 3. Losing them all restarts the fight, not the climb in Level 5.
+
+| Jerry's health | His attacks |
+|---|---|
+| Full | Lobbed gumdrops; bouncing gumballs |
+| Two thirds | Peppermints, rolling low or flying overhead; jelly bean rain |
+| One third | Giant bouncing jawbreakers; gumdrops and peppermints together |
+
+**Ending:** Jerry is defeated, the sky clears, the bubble pops, and Nate and Alethia run to each other.
 
 ## Build order
 
@@ -165,11 +187,11 @@ Each step ends with something you can play.
 2. **Level 2:** falling objects and dodging, which the boss fight uses again
 3. **Level 4:** the three-lane road
 4. **Level 3:** cops, flashlights and hiding
-5. **Level 5:** the climb, then the boss
-6. **Finish:** your dialogue, music, sound effects and difficulty tuning
+5. **Level 5:** the climb
+6. **Level 6:** the boss
+7. **Finish:** your dialogue, music, sound effects and difficulty tuning
 
 ## Still to decide
 
-1. **Boss restart:** should losing to the bear restart the fight (as planned), or the whole climb?
-2. **Phones:** the plan assumes a computer with a keyboard. Touch controls would need to be designed in from the start.
-3. **Music and sound:** what mood, and are there any songs you have the rights to use?
+1. **Phones:** the plan assumes a computer with a keyboard. Touch controls would need to be designed in from the start.
+2. **Music and sound:** what mood, and are there any songs you have the rights to use?

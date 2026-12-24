@@ -99,6 +99,35 @@ test('sliders hit a player who stands still, and leave fair time to jump', () =>
   }
 });
 
+test('waves 2 and 3 always have at least six sliders, without long waits', () => {
+  for (const wave of [1, 2]) {
+    let fewest = Infinity;
+    let longest = 0;
+    for (let seed = 1; seed <= 200; seed++) {
+      const run = rules.newRun(seeded(seed));
+      Object.assign(run, { phase: 'play', wave, hearts: Infinity });
+      const dice = seeded(seed + 5000);
+      let move = {};
+      let count = 0;
+      let last = 0;
+      for (let frame = 0; run.phase === 'play'; frame++) {
+        if (frame % 24 === 0) move = MOVES[Math.floor(dice() * 3)];
+        const { time } = run;
+        for (const e of rules.step(run, move, DT)) {
+          if (e.type !== 'throw' || e.message.kind !== 'slide') continue;
+          count += 1;
+          longest = Math.max(longest, time - last);
+          last = time;
+        }
+      }
+      fewest = Math.min(fewest, count);
+    }
+    console.log(`wave ${wave + 1}: at least ${fewest} sliders, longest wait ${longest.toFixed(1)}s`);
+    assert.ok(fewest >= 6);
+    assert.ok(longest < 11); // none are forced in the last seconds, when they could not cross the lawn
+  }
+});
+
 test('a hit gives a moment of safety', () => {
   const run = rules.newRun(() => 0.5);
   Object.assign(run, { phase: 'play', nextThrow: Infinity });

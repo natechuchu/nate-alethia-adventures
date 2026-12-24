@@ -59,7 +59,7 @@ function planScenery() {
 export class Level4 extends LevelScene {
   constructor() {
     super('Level4');
-    this.nextScene = 'Title';
+    this.nextScene = 'Level5';
     this.dialogueY = 24; // in the sky, clear of the car
   }
 
@@ -75,21 +75,13 @@ export class Level4 extends LevelScene {
     this.beams = this.add.image(0, CAR_Y - 28, 'headlights').setOrigin(0.5, 1).setDepth(1.5);
     this.car = this.add.image(0, CAR_Y + 4, 'car').setOrigin(0.5, 1).setDepth(9.95);
     this.drawShared();
-    this.drawProgressBar();
+    this.drawProgressBar((house) => house.fillStyle(COLORS.gold).fillRect(303, 10, 8, 6).fillTriangle(301, 10, 313, 10, 307, 5)
+      .fillStyle(COLORS.ink).fillRect(306, 12, 2, 4));
     for (const [key, side] of [['LEFT', -1], ['A', -1], ['RIGHT', 1], ['D', 1]]) {
       this.input.keyboard.addKey(key).on('down', () => this.state === 'playing' && drive.steer(this.run, side));
     }
     this.draw();
     this.begin('level4_intro', () => this.play());
-  }
-
-  /** The distance left: a small car moving toward a small house. */
-  drawProgressBar() {
-    this.add.rectangle(204, 4, 112, 15, COLORS.ink).setOrigin(0).setDepth(18);
-    this.add.rectangle(210, 11, 88, 2, 0x8f86a3).setOrigin(0).setDepth(18);
-    const house = this.add.graphics().setDepth(18);
-    house.fillStyle(COLORS.gold).fillRect(303, 10, 8, 6).fillTriangle(301, 10, 313, 10, 307, 5).fillStyle(COLORS.ink).fillRect(306, 12, 2, 4);
-    this.marker = this.add.rectangle(210, 12, 5, 5, COLORS.white).setDepth(18);
   }
 
   play() {
@@ -159,7 +151,7 @@ export class Level4 extends LevelScene {
     this.car.setPosition(x, CAR_Y + 4 - bump).setAlpha(run.safe > 0 && run.phase === 'play' && Math.floor(run.safe * 10) % 2 ? 0.4 : 1);
     this.shadow.setX(x);
     this.beams.setX(x);
-    this.marker.setX(210 + Math.round(88 * (run.s / road.length)));
+    this.setProgress(run.s / road.length);
   }
 
   drawRoad() {

@@ -55,6 +55,28 @@ export class LevelScene extends Phaser.Scene {
     this.tipTimer = this.time.delayedCall(ms, () => this.say(''));
   }
 
+  /** A bar in the top right corner that fills on the way to a goal. drawIcon draws the goal at its right end. */
+  drawProgressBar(drawIcon) {
+    this.add.rectangle(204, 4, 112, 15, COLORS.ink).setOrigin(0).setDepth(18).setScrollFactor(0);
+    this.add.rectangle(210, 11, 88, 2, 0x8f86a3).setOrigin(0).setDepth(18).setScrollFactor(0);
+    drawIcon(this.add.graphics().setDepth(18).setScrollFactor(0));
+    this.marker = this.add.rectangle(210, 12, 5, 5, COLORS.white).setDepth(18).setScrollFactor(0);
+  }
+
+  setProgress(share) { this.marker.setX(210 + Math.round(88 * share)); }
+
+  /** Little squares that fly up and out. */
+  burst(x, y, color, count = 6) {
+    for (let i = 0; i < count; i++) {
+      const bit = this.add.rectangle(x, y, 3, 3, color).setDepth(7);
+      const angle = Math.PI * (1 + (i + 0.5) / count);
+      this.tweens.add({
+        targets: bit, x: x + Math.cos(angle) * 16, y: y + Math.sin(angle) * 14, alpha: 0,
+        duration: 260, onComplete: () => bit.destroy(),
+      });
+    }
+  }
+
   end(state, words, y) {
     this.state = state;
     this.canContinue = false;

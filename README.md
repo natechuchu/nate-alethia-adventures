@@ -1,4 +1,4 @@
-# The Adventures of Nate and Alethia
+# The Adventures of Alethia and Nate
 
 A pixel-art love story played in the browser. The design is in [docs/game-plan.md](docs/game-plan.md).
 

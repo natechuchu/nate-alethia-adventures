@@ -17,17 +17,19 @@ const RIGHT = 308;
 // Width, height and how much of each edge is forgiven when checking for a hit.
 const SIZE = { text: [32, 17], typing: [28, 17], heart: [26, 17], slide: [28, 14] };
 const FORGIVE = 4;
+const LONGEST_WAIT = 7; // seconds between sliders
 const BODY = { halfWidth: 6, height: 36 };
 
 /**
  * gap: seconds between throws, from the start of the wave to its end.
  * fall: seconds a thrown message takes to land. aim: chance it is thrown at Alethia.
  * kinds: what can be thrown, how often, and how far into the wave it first appears.
+ * sliders: at least this many are thrown, spread evenly through the wave. Chance can add more.
  */
 export const WAVES = [
   { gap: [2.1, 1.5], fall: 2.3, drift: 42, aim: 0.35, kinds: { text: [3, 0], heart: [1, 10], typing: [1, 22] } },
-  { gap: [1.45, 1.1], fall: 1.9, drift: 50, aim: 0.45, kinds: { text: [3, 0], heart: [1.5, 0], typing: [1.5, 0], slide: [1.5, 8] } },
-  { gap: [1.0, 0.76], fall: 1.7, drift: 58, aim: 0.5, kinds: { text: [3, 0], heart: [2, 0], typing: [2, 0], slide: [2, 0] } },
+  { gap: [1.45, 1.1], fall: 1.9, drift: 50, aim: 0.45, kinds: { text: [3, 0], heart: [1.5, 0], typing: [1.5, 0], slide: [1.5, 4] }, sliders: 6 },
+  { gap: [1.0, 0.76], fall: 1.7, drift: 58, aim: 0.5, kinds: { text: [3, 0], heart: [2, 0], typing: [2, 0], slide: [2, 0] }, sliders: 6 },
 ];
 
 export function newRun(random = Math.random) {
@@ -41,15 +43,28 @@ export function newRun(random = Math.random) {
     safe: 0,
     player: { x: 90, y: GROUND, vy: 0, facing: 1, moving: false },
     messages: [],
+    slid: 0, // sliders thrown in this wave
+    lastSlide: 0, // when the latest one was thrown
     nextId: 1,
   };
 }
 
 const clamp = (v, low, high) => Math.min(high, Math.max(low, v));
 
+/** Whether chance has fallen behind on sliders, or left a long gap. The last one is due early enough to cross the lawn. */
+function sliderDue({ wave, time, slid, lastSlide }) {
+  const { sliders, kinds } = WAVES[wave];
+  const end = WAVE_SECONDS - 7;
+  if (!sliders || time > end + 3) return false;
+  const [, from] = kinds.slide;
+  const planned = from + (slid * (end - from)) / (sliders - 1);
+  return time >= Math.min(planned, slid ? lastSlide + LONGEST_WAIT : Infinity);
+}
+
 function pickKind(run) {
-  const open = Object.entries(WAVES[run.wave].kinds).filter(([kind, [, from]]) => run.time >= from
-    && !(kind === 'slide' && run.messages.some((m) => m.kind === 'slide'))); // one slider at a time
+  const sliding = run.messages.some((m) => m.kind === 'slide'); // one slider at a time
+  if (!sliding && sliderDue(run)) return 'slide';
+  const open = Object.entries(WAVES[run.wave].kinds).filter(([kind, [, from]]) => run.time >= from && !(kind === 'slide' && sliding));
   let roll = run.random() * open.reduce((sum, [, [weight]]) => sum + weight, 0);
   for (const [kind, [weight]] of open) {
     roll -= weight;
@@ -65,6 +80,8 @@ export function throwMessage(run, kind = pickKind(run)) {
   let to = aimed ? px + (run.random() - 0.5) * 40 : 20 + run.random() * 280;
   const m = { id: run.nextId++, kind, age: 0, x: NATE.x, y: NATE.y, stage: 'thrown', vx: 0, vy: 0 };
   if (kind === 'slide') {
+    run.slid += 1;
+    run.lastSlide = run.time;
     // Lands beside Alethia, never on her, then slides across her path.
     m.dir = px < 80 ? -1 : px > 240 ? 1 : run.random() < 0.5 ? -1 : 1;
     to = px - m.dir * 95;
@@ -120,18 +137,19 @@ function touches(m, player) {
     && m.y - h / 2 + FORGIVE < player.y;
 }
 
-export function movePlayer(player, input, dt) {
+/** The fight in Level 6 moves the same way, in a different area. */
+export function movePlayer(player, input, dt, { ground = GROUND, left = LEFT, right = RIGHT } = {}) {
   const dir = (input.right ? 1 : 0) - (input.left ? 1 : 0);
   player.moving = dir !== 0;
   if (dir) player.facing = dir;
-  player.x = clamp(player.x + dir * RUN_SPEED * dt, LEFT, RIGHT);
-  const grounded = player.y >= GROUND;
+  player.x = clamp(player.x + dir * RUN_SPEED * dt, left, right);
+  const grounded = player.y >= ground;
   const jumped = input.jump && grounded;
   if (jumped) player.vy = -JUMP_SPEED;
   if (!grounded || jumped) {
     player.vy += GRAVITY * dt;
     player.y += player.vy * dt;
-    if (player.y >= GROUND) Object.assign(player, { y: GROUND, vy: 0 });
+    if (player.y >= ground) Object.assign(player, { y: ground, vy: 0 });
   }
   return jumped;
 }
@@ -147,7 +165,7 @@ export function step(run, input, dt) {
 
   if (run.phase === 'break') {
     if (run.time >= BREAK_SECONDS) {
-      Object.assign(run, { phase: 'play', time: 0, nextThrow: 0 });
+      Object.assign(run, { phase: 'play', time: 0, nextThrow: 0, slid: 0 });
       events.push({ type: 'wave' });
     }
     return events;
